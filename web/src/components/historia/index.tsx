@@ -27,12 +27,12 @@ export function Historia({ etapas, creditos, placeholders }:
   const [cerca, setCerca] = useState(false);
   const [activa, setActiva] = useState(0);
 
-  // carga diferida: fotos y mapa recién cuando la sección está a ~1 pantalla
+  // carga diferida: fotos y mapa recién cuando la sección entra en pantalla (no al abrir la portada)
   useEffect(() => {
     const s = seccion.current;
     if (!s) return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setCerca(true); io.disconnect(); } },
-      { rootMargin: "800px 0px" });
+      { rootMargin: "0px 0px -15% 0px" });
     io.observe(s);
     return () => io.disconnect();
   }, []);
@@ -102,8 +102,11 @@ export function Historia({ etapas, creditos, placeholders }:
         <div className="sticky top-0 z-10 h-[45vh] lg:order-2 lg:h-screen">
           <div className="relative h-full overflow-hidden">
             {cerca && etapas.map((et, i) => (
-              <Foto key={et.id} clave={et.imagen.clave} alt={et.imagen.alt} visible={i === activa}
-                animar={animar} ph={placeholders[et.imagen.clave]} />
+              // solo la foto activa, la anterior (para el fundido) y la siguiente (precarga)
+              Math.abs(i - activa) <= 1 && (
+                <Foto key={et.id} clave={et.imagen.clave} alt={et.imagen.alt} visible={i === activa}
+                  animar={animar} ph={placeholders[et.imagen.clave]} />
+              )
             ))}
             <div className="absolute inset-0 bg-gradient-to-t from-[#05080f] via-[#05080f]/55 to-[#05080f]/35" aria-hidden />
             {cerca && (
