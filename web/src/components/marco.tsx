@@ -30,13 +30,32 @@ export const PAGINAS = [
 
 export type Menu = (typeof PAGINAS)[number]["menu"];
 
+function MenuPaginas({ activa, className }: { activa: Menu; className: string }) {
+  return (
+    <nav aria-label="Páginas del tablero" className={className}>
+      {PAGINAS.map((p) => {
+        const on = p.menu === activa;
+        return (
+          <Link key={p.ruta} href={p.ruta} aria-current={on ? "page" : undefined}
+            className={`flex h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold transition-colors ${on
+              ? "bg-gas text-white ring-1 ring-[#9db7dd]"
+              : "bg-navy-2 text-[#c9d4e5] hover:bg-[#23446f] hover:text-white"}`}>
+            <Icono nombre={p.icono} color={on ? "#fff" : "#c9d4e5"} tam={15} />
+            {p.menu}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function Encabezado({ activa, titulo, bajada, ind }:
   { activa: Menu; titulo: string; bajada: string; ind: Indicadores }) {
   const pagina = PAGINAS.find((p) => p.menu === activa)!;
   const estado = estadoDatos(ind);
   return (
     <header className="textura bg-navy text-white">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-6 py-4 lg:flex-row lg:items-start lg:justify-between">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-6 py-4 max-sm:gap-2.5 max-sm:px-4 max-sm:py-3 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold tracking-wide text-[#9db7dd]">
             <Link href="/" className="hover:text-white">PULSO ENERGÉTICO DE EE. UU.</Link>
@@ -46,24 +65,24 @@ export function Encabezado({ activa, titulo, bajada, ind }:
             <Icono nombre={pagina.icono} color="#fff" tam={26} />
             {titulo}
           </h1>
-          <p className="mt-1 text-[13px] text-[#c9d4e5]">{bajada}</p>
+          <p className="mt-1 text-[13px] text-[#c9d4e5] max-sm:line-clamp-2 max-sm:text-xs">{bajada}</p>
         </div>
         <div className="flex flex-col gap-2 lg:w-[980px]">
-          <nav aria-label="Páginas del tablero" className="grid grid-cols-3 gap-1.5 sm:grid-cols-5 xl:grid-cols-9">
-            {PAGINAS.map((p) => {
-              const on = p.menu === activa;
-              return (
-                <Link key={p.ruta} href={p.ruta} aria-current={on ? "page" : undefined}
-                  className={`flex h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold transition-colors ${on
-                    ? "bg-gas text-white ring-1 ring-[#9db7dd]"
-                    : "bg-navy-2 text-[#c9d4e5] hover:bg-[#23446f] hover:text-white"}`}>
-                  <Icono nombre={p.icono} color={on ? "#fff" : "#c9d4e5"} tam={15} />
-                  {p.menu}
-                </Link>
-              );
-            })}
-          </nav>
-          <p className={`rounded-full border border-[#9db7dd]/60 px-4 py-1 text-center text-[13px] ${estado.ok ? "text-[#8fd3a8]" : "text-[#f0a347]"}`}>
+          {/* celular: un solo botón con la página actual que despliega el menú (sin JavaScript) */}
+          <details className="group sm:hidden">
+            <summary className="flex h-10 cursor-pointer list-none items-center justify-between rounded-lg bg-navy-2 px-3 text-[13px] font-semibold ring-1 ring-[#9db7dd]/60 [&::-webkit-details-marker]:hidden">
+              <span className="flex items-center gap-2">
+                <Icono nombre={pagina.icono} color="#fff" tam={15} />
+                {activa}
+              </span>
+              <span className="flex items-center gap-1.5 text-[#9db7dd]">
+                Menú <span aria-hidden className="inline-block transition-transform group-open:rotate-180">▾</span>
+              </span>
+            </summary>
+            <MenuPaginas activa={activa} className="mt-1.5 grid grid-cols-2 gap-1.5" />
+          </details>
+          <MenuPaginas activa={activa} className="grid gap-1.5 max-sm:hidden sm:grid-cols-5 xl:grid-cols-9" />
+          <p className={`rounded-full border border-[#9db7dd]/60 px-4 py-1 text-center text-[13px] max-sm:py-0.5 max-sm:text-[11px] ${estado.ok ? "text-[#8fd3a8]" : "text-[#f0a347]"}`}>
             ● {estado.texto}
           </p>
         </div>
