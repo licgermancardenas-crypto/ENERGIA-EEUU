@@ -5,7 +5,7 @@ export const FLAGS = {
   /** B2: capa de luces nocturnas (NASA GIBS, VIIRS Black Marble 2016) en el Mapa gas */
   lucesNocturnas: true,
   /** B3: parallax suave (máx. 20 px) en la foto del hero de la portada */
-  parallax: true,
+  parallax: false, // apagado: la capa de pantalla completa con will-change sumaba trabajo de pintado (TBT)
   /** B4: botón "Modo presentación" en la portada (pantalla completa y recorrido automático) */
   modoPresentacion: true,
 } as const;
