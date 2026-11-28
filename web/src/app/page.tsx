@@ -71,9 +71,9 @@ export default function Portada() {
           <div className="hud p-4">
             <p className="text-[11px] font-semibold tracking-wide text-cian">RED DE GASODUCTOS</p>
             <p className="text-xs text-[#9db7dd]">capa de la EIA · Henry Hub en naranja</p>
-            {/* SVG generado en la build (app/portada-red.svg): sin JavaScript en la portada */}
+            {/* PNG generado en la build (app/portada-red.png): sin JavaScript en la portada */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/portada-red.svg" alt="" width={960} height={560} loading="lazy" decoding="async" className="h-auto w-full" />
+            <img src="/portada-red.png" alt="" width={760} height={443} loading="lazy" decoding="async" className="h-auto w-full" />
           </div>
         </div>
         <p className="text-[11px] text-[#9db7dd]">
