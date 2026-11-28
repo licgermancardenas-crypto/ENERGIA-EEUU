@@ -105,7 +105,7 @@ export function Historia({ etapas, creditos, placeholders }:
               // solo la foto activa, la anterior (para el fundido) y la siguiente (precarga)
               Math.abs(i - activa) <= 1 && (
                 <Foto key={et.id} clave={et.imagen.clave} alt={et.imagen.alt} visible={i === activa}
-                  animar={animar} ph={placeholders[et.imagen.clave]} />
+                  animar={animar} ph={placeholders[et.imagen.clave]} posicion={et.imagen.posicion} />
               )
             ))}
             <div className="absolute inset-0 bg-gradient-to-t from-[#05080f] via-[#05080f]/55 to-[#05080f]/35" aria-hidden />
@@ -188,8 +188,8 @@ export function Historia({ etapas, creditos, placeholders }:
 // escritorio: lienzo de 58vw × 100vh; celular: 100vw × 45vh. Con fotos 4:3 a 3:2, cubrir el alto pide ~1,5 × alto.
 const TAMANOS = "(min-width: 1024px) max(58vw, 150vh), max(100vw, 68vh)";
 
-function Foto({ clave, alt, visible, animar, ph }:
-  { clave: string; alt: string; visible: boolean; animar: boolean; ph?: Placeholder }) {
+function Foto({ clave, alt, visible, animar, ph, posicion }:
+  { clave: string; alt: string; visible: boolean; animar: boolean; ph?: Placeholder; posicion?: string }) {
   const anchos = ph?.anchos ?? [960, 1600, 2560];
   const set = (fmt: string) => anchos.map((w) => `/historia/${clave}-${w}.${fmt} ${w}w`).join(", ");
   return (
@@ -199,7 +199,7 @@ function Foto({ clave, alt, visible, animar, ph }:
       <source type="image/webp" srcSet={set("webp")} sizes={TAMANOS} />
       {/* export estático: next/image no optimiza; las variantes AVIF/WebP ya están generadas */}
       <img src={`/historia/${clave}-${anchos[0]}.webp`} alt={alt} loading="lazy" decoding="async"
-        style={{ backgroundImage: ph ? `url(${ph.blur})` : undefined, backgroundSize: "cover" }}
+        style={{ backgroundImage: ph ? `url(${ph.blur})` : undefined, backgroundSize: "cover", objectPosition: posicion, backgroundPosition: posicion }}
         className={`absolute inset-0 h-full w-full object-cover ${animar ? "transition-opacity duration-700" : ""} ${visible ? "opacity-100" : "opacity-0"}`} />
     </picture>
   );
