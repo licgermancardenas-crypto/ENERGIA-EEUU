@@ -110,7 +110,7 @@ export function Historia({ etapas, creditos, placeholders }:
             ))}
             <div className="absolute inset-0 bg-gradient-to-t from-[#05080f] via-[#05080f]/55 to-[#05080f]/35" aria-hidden />
             {cerca && (
-              <div className="absolute bottom-[22%] right-4 h-[42%] w-[58%] overflow-hidden rounded-xl border border-white/20 shadow-2xl max-lg:bottom-3 max-lg:right-3 max-lg:h-[48%] max-lg:w-[46%]">
+              <div className="absolute bottom-[7%] right-4 h-[40%] w-[58%] overflow-hidden rounded-xl border border-white/20 shadow-2xl max-lg:bottom-3 max-lg:right-3 max-lg:h-[48%] max-lg:w-[46%]">
                 <MapaHistoria etapa={e} animar={animar} />
               </div>
             )}
@@ -136,7 +136,7 @@ export function Historia({ etapas, creditos, placeholders }:
         </div>
 
         {/* columna de texto: scroll normal */}
-        <div className="relative z-0 px-5 lg:order-1 lg:px-10">
+        <div className="relative z-0 px-5 lg:order-1 lg:pl-16 lg:pr-10">
           {etapas.map((et, i) => (
             <article key={et.id} ref={(el) => { pasos.current[i] = el; }} data-i={i}
               className="flex min-h-[70vh] flex-col justify-center py-16 lg:min-h-screen" aria-label={`Etapa ${et.numero}: ${et.titulo}`}>
