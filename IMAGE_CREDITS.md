@@ -25,7 +25,7 @@ redimensionadas y recortadas por el navegador bajo la misma licencia.
 | `2-oleoducto-{960,1600,2560}.{avif,webp}` | Wikimedia Commons: Trans-Alaska Pipeline (50833330231).jpg | https://commons.wikimedia.org/wiki/File:Trans-Alaska_Pipeline_(50833330231).jpg | BLM Alaska | Public domain | 2026-11-28 | 2880×1880 |
 | `3-refineria-{960,1600,2560}.{avif,webp}` | Wikimedia Commons: Oil refinery in Houston 2018a.jpg | https://commons.wikimedia.org/wiki/File:Oil_refinery_in_Houston_2018a.jpg | Antony-22 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 2026-11-28 | 4608×3456 |
 | `4-puerto-{960,1600,2560}.{avif,webp}` | Wikimedia Commons: Crude Oil Tanker in Port Arthur, Texas.jpg | https://commons.wikimedia.org/wiki/File:Crude_Oil_Tanker_in_Port_Arthur,_Texas.jpg | Quintin Soloviev | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-28 | 3840×2790 |
-| `5-surtidor-{960,1600,2560}.{avif,webp}` | Wikimedia Commons: Pumping gas by hand.JPG | https://commons.wikimedia.org/wiki/File:Pumping_gas_by_hand.JPG | MarkBuckawicki | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 2026-11-28 | 3264×2448 |
+| `5-surtidor-{960,1600,2560}.{avif,webp}` | Wikimedia Commons: Gas Pump Handle - Fueling Station (34825559585).jpg | https://commons.wikimedia.org/wiki/File:Gas_Pump_Handle_-_Fueling_Station_(34825559585).jpg | Tony Webster from Minneapolis, Minnesota, United States | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | 2026-11-28 | 3939×2894 |
 
 ## Otras imágenes del sitio
 

@@ -94,7 +94,7 @@ export function etapasHistoria(): EtapaHistoria[] {
     dato: nafta ? { valor: nafta.valor, decimales: 3, unidad: `por galón de gasolina regular${variacion(nafta)}`, fecha: `semana al ${dia(nafta.fecha)}`,
       fuente: "EIA, precio minorista en EE. UU. (EMM_EPMR_PTE_NUS_DPG)", prefijo: "US$ " } : null,
     extra: diesel ? [`Diésel: US$ ${n(diesel.valor, 3)} por galón${variacion(diesel)}, semana al ${dia(diesel.fecha)} (EIA, EMD_EPD2D_PTE_NUS_DPG).`] : [],
-    imagen: { clave: "5-surtidor", alt: "Mano cargando combustible con un pico de surtidor", posicion: "28% 45%" },
+    imagen: { clave: "5-surtidor", alt: "Pico de surtidor de combustible puesto en el tanque de un auto", posicion: "65% 50%" },
     mapa: { recuadro: [[-125, 24], [-66.5, 49.5]], capas: [] },
   });
   return etapas;
