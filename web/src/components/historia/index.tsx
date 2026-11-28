@@ -110,7 +110,8 @@ export function Historia({ etapas, creditos, placeholders }:
             ))}
             <div className="absolute inset-0 bg-gradient-to-t from-[#05080f] via-[#05080f]/55 to-[#05080f]/35" aria-hidden />
             {cerca && (
-              <div className="absolute bottom-[7%] right-4 h-[40%] w-[58%] overflow-hidden rounded-xl border border-white/20 shadow-2xl max-lg:bottom-3 max-lg:right-3 max-lg:h-[48%] max-lg:w-[46%]">
+              // etapas sin capas (el surtidor): el mapa se oculta para no tapar la foto; sigue montado para no recrearlo al volver
+              <div aria-hidden={!e.mapa.capas.length} className={`absolute bottom-[7%] right-4 h-[40%] w-[58%] overflow-hidden rounded-xl border border-white/20 shadow-2xl transition-opacity duration-500 max-lg:bottom-3 max-lg:right-3 max-lg:h-[48%] max-lg:w-[46%] ${e.mapa.capas.length ? "opacity-100" : "invisible opacity-0"}`}>
                 <MapaHistoria etapa={e} animar={animar} />
               </div>
             )}
