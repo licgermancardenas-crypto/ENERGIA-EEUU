@@ -3,7 +3,7 @@ import path from "node:path";
 
 import Link from "next/link";
 
-import { FondoParallax } from "@/components/fondo-parallax";
+import { HeroMapa } from "@/components/hero-mapa";
 import { type CreditoImagen, Historia, type Placeholder } from "@/components/historia";
 import { BotonPresentacion } from "@/components/historia/boton-presentacion";
 import { TendenciaHudDiferida } from "@/components/portada-diferida";
@@ -32,8 +32,8 @@ export default function Portada() {
   return (
     <>
     <div className="relative min-h-screen overflow-hidden bg-navy text-white">
-      {/* Foto: "Oil Refinery" (Porvoo), Carlos "Grury" Santos, Unsplash License */}
-      <FondoParallax src="/portada.jpg" />
+      {/* EE. UU. de noche: luces NASA GIBS + red de la EIA + pulsos ilustrativos (components/hero-mapa) */}
+      <HeroMapa />
       <div className="relative mx-auto flex min-h-screen max-w-[1280px] flex-col gap-6 px-6 py-8 lg:px-12">
         <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
           <div>

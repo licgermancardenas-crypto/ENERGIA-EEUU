@@ -1,0 +1,14 @@
+{
+ "fuente": "NASA GIBS, VIIRS_Black_Marble (compuesto 2016)",
+ "endpoint": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/6/{y}/{x}.png",
+ "zoom": 6,
+ "recuadro": [
+  -125.0,
+  24.0,
+  -66.5,
+  49.5
+ ],
+ "proyeccion": "EPSG:3857",
+ "ancho": 2663,
+ "alto": 1474
+}
