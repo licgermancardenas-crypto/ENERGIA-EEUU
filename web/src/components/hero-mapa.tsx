@@ -54,7 +54,7 @@ export function HeroMapa() {
 
     const proyectar = () => {
       if (!datos) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = 1; // pulsos difusos: a 1× no se nota y pintar cuesta 2 a 4 veces menos
       const W = cv.clientWidth, H = cv.clientHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -84,7 +84,7 @@ export function HeroMapa() {
       const W = cv.clientWidth, H = cv.clientHeight;
       ctx.clearRect(0, 0, W, H);
       const periodo = datos.pulsos.max_km + ESTELA;
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = "source-over";
       ctx.lineCap = "round";
       ctx.lineWidth = 1.8;
       // los tramos se agrupan en NIVELES de opacidad: un stroke por nivel en vez de uno por tramo
@@ -127,7 +127,8 @@ export function HeroMapa() {
       if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(cb, { timeout: 2500 });
       else setTimeout(cb, 1200);
     };
-    const alCargar = () => idle(() => void arrancar());
+    // 1,5 s después de que la página queda libre: los pulsos son un detalle, no compiten con la carga
+    const alCargar = () => idle(() => { setTimeout(() => void arrancar(), 1500); });
     if (document.readyState === "complete") alCargar(); else window.addEventListener("load", alCargar, { once: true });
 
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; });
