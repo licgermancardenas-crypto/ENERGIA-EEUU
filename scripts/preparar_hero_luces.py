@@ -81,7 +81,7 @@ def main():
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(240, 138, 75, 255), outline=(255, 255, 255, 255), width=max(1, round(w / 500)))
         im = Image.alpha_composite(im, capa).convert("RGB")
         im.save(SALIDA / f"compuesto-{w}.webp", quality=72, method=6)
-        im.save(SALIDA / f"compuesto-{w}.avif", quality=55)
+        im.save(SALIDA / f"compuesto-{w}.avif", quality=45)
     meta = {"fuente": "NASA GIBS, VIIRS_Black_Marble (compuesto 2016)", "endpoint": URL.replace("{z}", str(Z)),
             "zoom": Z, "recuadro": [OESTE, SUR, ESTE, NORTE], "proyeccion": "EPSG:3857",
             "ancho": luces.width, "alto": luces.height}

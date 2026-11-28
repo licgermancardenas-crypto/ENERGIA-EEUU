@@ -68,7 +68,9 @@ export function GET() {
   const cuerpo = {
     nota: "Trayectos de los pulsos ILUSTRATIVOS desde el Henry Hub sobre la red de gasoductos de la EIA; no es flujo medido.",
     base: { recuadro: base.recuadro, zoom: base.zoom, ancho: base.ancho, alto: base.alto },
-    pulsos: { max_km: Math.round(pul.max_km), trayectos: encadenar(pul.trayectos as Linea[]).map((t) => simplificar(t, true)).filter((t) => t.length > 1) },
+    pulsos: { max_km: Math.round(pul.max_km), trayectos: encadenar(pul.trayectos as Linea[]).map((t) => simplificar(t, true))
+      // solo cadenas de 40 km o más: pulsos sobre los troncales (más sutil y ~28 KB en vez de ~90)
+      .filter((t) => t.length > 1 && t[t.length - 1][2] - t[0][2] >= 40) },
     hh: hh ? [hh.lon, hh.lat] : null,
   };
   return Response.json(cuerpo);
