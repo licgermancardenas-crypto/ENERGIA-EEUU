@@ -139,9 +139,11 @@ export default function Calidad() {
                 </tr>
               ))}
               {[["Luces nocturnas (Mapa gas)", "VIIRS Black Marble", "compuesto 2016", "NASA GIBS (datos de misión NASA, CC0 salvo indicación)"],
+                ["Luces nocturnas (portada)", "VIIRS Black Marble, 84 teselas nivel 6 recortadas a los 48 estados", "compuesto 2016 · descargadas el 28/11/2026", "NASA GIBS (datos de misión NASA, CC0 salvo indicación) · scripts/preparar_hero_luces.py"],
+                ["Pulsos de la portada", "trayectos desde el Henry Hub (animación ilustrativa, no flujo medido)", "misma red que el Mapa gas", "EIA vía HIFLD/DHS · simplificados en la build (data/hero.json)"],
                 ["Foto aérea (Planta 3D)", "USGS Imagery Only (USDA NAIP)", "actualizada a junio de 2024", "USGS The National Map, dominio público"],
                 ["Mapa base de los mapas", "OpenFreeMap (OpenMapTiles)", "vigente", "© colaboradores de OpenStreetMap, ODbL"],
-                ["Fotos de la historia", "5 imágenes ilustrativas", "descargadas el 28/11/2026", "Wikimedia Commons (ver IMAGE_CREDITS.md)"]].map(([a, b, c, d]) => (
+                ["Fotos de la historia", "5 imágenes ilustrativas, originales de 2880 a 12.288 px", "descargadas el 28/11/2026", "Wikimedia Commons (ver IMAGE_CREDITS.md)"]].map(([a, b, c, d]) => (
                 <tr key={a} className="border-b border-linea/60 align-top">
                   <td className="py-2 pr-2"><Icono nombre="check-circulo" color={OK} tam={16} titulo="disponible" /></td>
                   <td className="py-2 font-medium">{a}</td><td className="py-2">{b}</td><td className="py-2">{c}</td>
