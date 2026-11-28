@@ -33,6 +33,8 @@ export function MapaHistoria({ etapa, animar }: { etapa: EtapaHistoria; animar: 
       m.on("styleimagemissing", (e) => { if (!m.hasImage(e.id)) m.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) }); });
       m.on("load", async () => {
         if (FLAGS.diaNoche) aplicarTonoHorario(m, animarRef.current);
+        // atribución plegada (botón "i"): desplegada tapa casi todo el mapa chico
+        caja.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
         const j = (u: string) => fetch(u).then((r) => r.json());
         const [plat, ole, ref, pue] = await Promise.all([j("/data/petroleo/plataformas.json"), j("/data/petroleo/oleoductos.json"),
           j("/data/geo/refinerias.json"), j("/data/petroleo/puertos.json")]);

@@ -139,7 +139,7 @@ export function Historia({ etapas, creditos, placeholders }:
         <div className="relative z-0 px-5 lg:order-1 lg:pl-16 lg:pr-10">
           {etapas.map((et, i) => (
             <article key={et.id} ref={(el) => { pasos.current[i] = el; }} data-i={i}
-              className="flex min-h-[70vh] flex-col justify-center py-16 lg:min-h-screen" aria-label={`Etapa ${et.numero}: ${et.titulo}`}>
+              className="flex min-h-[70vh] flex-col justify-center py-16 max-lg:min-h-screen max-lg:pt-[48vh] lg:min-h-screen" aria-label={`Etapa ${et.numero}: ${et.titulo}`}>
               <p className="text-[11px] font-semibold tracking-wide text-[#f08a4b]">{et.numero} · {et.titulo.toUpperCase()}</p>
               <p className="mt-3 text-lg leading-relaxed text-[#f3e9df] lg:text-xl">{et.texto}</p>
               {et.extra.map((x) => <p key={x} className="mt-3 text-sm text-[#d8c7b6]">{x}</p>)}
