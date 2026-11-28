@@ -39,7 +39,7 @@ export function etapasHistoria(): EtapaHistoria[] {
     texto: "Todo empieza bajo tierra o bajo el mar. Buena parte del crudo de EE. UU. sale de la cuenca Permian, entre Texas y Nuevo México, y de las plataformas del Golfo de México.",
     dato: prod ? { valor: prod.valor, decimales: 0, unidad: "miles de barriles por día", fecha: mes(prod.fecha), fuente: "EIA, producción de crudo de EE. UU. (MCRFPUS2)" } : null,
     extra: [],
-    imagen: { clave: "1-pozo", alt: "Bombas de varilla en un campo petrolero de Texas" },
+    imagen: { clave: "1-pozo", alt: "Pozo de bombeo de petróleo en un campo árido, bajo cielo despejado" },
     mapa: { recuadro: [[-106.5, 25.5], [-86.5, 34.5]], capas: ["plataformas"] },
   });
   // 2 · Oleoducto: km de la capa de la EIA (verificada y publicada en el mapa de petróleo)
@@ -65,7 +65,7 @@ export function etapasHistoria(): EtapaHistoria[] {
     dato: util ? { valor: util.valor, decimales: 1, unidad: "% de la capacidad operable en uso", fecha: `semana al ${dia(util.fecha)}`,
       fuente: "EIA, utilización de refinerías (WPULEUS3)" } : null,
     extra: capTotal > 0 ? [`Capacidad de destilación de crudo: ${n(capTotal, 0)} barriles por día en ${g.refinerias.refinerias.length} refinerías, al 1/1/${g.refinerias.anio ?? ""} (EIA, Refinery Capacity Report).`] : [],
-    imagen: { clave: "3-refineria", alt: "Vista aérea de una refinería junto al Golfo de México, cerca de Houston" },
+    imagen: { clave: "3-refineria", alt: "Torres de destilación, tanques y una chimenea de una refinería" },
     mapa: { recuadro: [[-98, 27.3], [-88, 31.2]], capas: ["refinerias"] },
   });
   // 4 · Puerto: exportaciones e importaciones de crudo de EE. UU. (API v2 petroleum/move/exp e imp)

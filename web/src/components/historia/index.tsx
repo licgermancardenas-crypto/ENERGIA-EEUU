@@ -185,14 +185,18 @@ export function Historia({ etapas, creditos, placeholders }:
   );
 }
 
+// escritorio: lienzo de 58vw × 100vh; celular: 100vw × 45vh. Con fotos 4:3 a 3:2, cubrir el alto pide ~1,5 × alto.
+const TAMANOS = "(min-width: 1024px) max(58vw, 150vh), max(100vw, 68vh)";
+
 function Foto({ clave, alt, visible, animar, ph }:
   { clave: string; alt: string; visible: boolean; animar: boolean; ph?: Placeholder }) {
-  const anchos = ph?.anchos ?? [640, 1280, 1920];
+  const anchos = ph?.anchos ?? [960, 1600, 2560];
   const set = (fmt: string) => anchos.map((w) => `/historia/${clave}-${w}.${fmt} ${w}w`).join(", ");
   return (
     <picture>
-      <source type="image/avif" srcSet={set("avif")} sizes="(min-width: 1024px) 58vw, 100vw" />
-      <source type="image/webp" srcSet={set("webp")} sizes="(min-width: 1024px) 58vw, 100vw" />
+      {/* el lienzo es casi vertical y la foto lo cubre (object-cover): el ancho pintado depende también del alto */}
+      <source type="image/avif" srcSet={set("avif")} sizes={TAMANOS} />
+      <source type="image/webp" srcSet={set("webp")} sizes={TAMANOS} />
       {/* export estático: next/image no optimiza; las variantes AVIF/WebP ya están generadas */}
       <img src={`/historia/${clave}-${anchos[0]}.webp`} alt={alt} loading="lazy" decoding="async"
         style={{ backgroundImage: ph ? `url(${ph.blur})` : undefined, backgroundSize: "cover" }}

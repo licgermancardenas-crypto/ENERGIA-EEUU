@@ -1,37 +1,62 @@
 {
  "1-pozo": {
-  "titulo": "Pumpjacks in Texas.JPG",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Pumpjacks_in_Texas.JPG",
-  "autor": "ErgoSum88",
-  "licencia": "Public domain",
-  "licencia_url": ""
+  "titulo": "Oil pumpjack in the Permian Basin.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Oil_pumpjack_in_the_Permian_Basin.jpg",
+  "autor": "Quintin Soloviev",
+  "licencia": "CC BY 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0",
+  "fecha_descarga": "2026-11-28",
+  "original_px": [
+   12288,
+   8192
+  ]
  },
  "2-oleoducto": {
   "titulo": "Trans-Alaska Pipeline (50833330231).jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Trans-Alaska_Pipeline_(50833330231).jpg",
   "autor": "BLM Alaska",
   "licencia": "Public domain",
-  "licencia_url": ""
+  "licencia_url": "",
+  "fecha_descarga": "2026-11-28",
+  "original_px": [
+   2880,
+   1880
+  ]
  },
  "3-refineria": {
-  "titulo": "Aerial view of oil refinery next to the Gulf of Mexico near Houston, Texas LCCN2011630532.tif",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_oil_refinery_next_to_the_Gulf_of_Mexico_near_Houston,_Texas_LCCN2011630532.tif",
-  "autor": "Carol M. Highsmith",
-  "licencia": "Public domain",
-  "licencia_url": ""
+  "titulo": "Oil refinery in Houston 2018a.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Oil_refinery_in_Houston_2018a.jpg",
+  "autor": "Antony-22",
+  "licencia": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "fecha_descarga": "2026-11-28",
+  "original_px": [
+   4608,
+   3456
+  ]
  },
  "4-puerto": {
   "titulo": "Crude Oil Tanker in Port Arthur, Texas.jpg",
   "pagina": "https://commons.wikimedia.org/wiki/File:Crude_Oil_Tanker_in_Port_Arthur,_Texas.jpg",
   "autor": "Quintin Soloviev",
   "licencia": "CC0",
-  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fecha_descarga": "2026-11-28",
+  "original_px": [
+   3840,
+   2790
+  ]
  },
  "5-surtidor": {
-  "titulo": "Gas Nozzle (14319856710).jpg",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Gas_Nozzle_(14319856710).jpg",
-  "autor": "Mike Mozart from Funny YouTube, USA",
-  "licencia": "CC BY 2.0",
-  "licencia_url": "https://creativecommons.org/licenses/by/2.0"
+  "titulo": "Pumping gas by hand.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pumping_gas_by_hand.JPG",
+  "autor": "MarkBuckawicki",
+  "licencia": "CC0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "fecha_descarga": "2026-11-28",
+  "original_px": [
+   3264,
+   2448
+  ]
  }
 }

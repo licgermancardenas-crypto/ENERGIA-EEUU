@@ -1,4 +1,4 @@
-"""Optimiza las fotos del scrollytelling de la portada (AVIF + WebP en 3 anchos y un placeholder
+"""Optimiza las fotos del scrollytelling de la portada (AVIF + WebP en 3 anchos (960, 1600 y 2560 px) y un placeholder
 borroso). La web es un export estático: next/image no optimiza en build, así que se hace acá.
 
     python -I scripts/optimizar_imagenes_historia.py data/descargas/historia web/public/historia
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image, ImageFilter
 
-ANCHOS = (640, 1280, 1920)
+ANCHOS = (960, 1600, 2560)
 CALIDAD = {"avif": 50, "webp": 72}
 
 
