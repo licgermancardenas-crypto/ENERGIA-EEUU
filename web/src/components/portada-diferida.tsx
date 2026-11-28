@@ -7,6 +7,3 @@ import dynamic from "next/dynamic";
 export const TendenciaHudDiferida = dynamic(() => import("./portada").then((m) => m.TendenciaHud), {
   ssr: false, loading: () => <div className="h-[150px]" aria-hidden />,
 });
-export const MiniRedHudDiferida = dynamic(() => import("./portada").then((m) => m.MiniRedHud), {
-  ssr: false, loading: () => <div className="aspect-[960/560] w-full" aria-hidden />,
-});

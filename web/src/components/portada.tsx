@@ -3,9 +3,8 @@
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { fechaCorta, num } from "@/lib/formato";
-import type { Punto, Punto2 } from "@/lib/tipos";
+import type { Punto } from "@/lib/tipos";
 
-import { MiniRed } from "./mapas";
 
 /** Tendencia del último año en cian sobre fondo oscuro (panel HUD). */
 export function TendenciaHud({ datos }: { datos: Punto[] }) {
@@ -31,8 +30,4 @@ export function TendenciaHud({ datos }: { datos: Punto[] }) {
       </AreaChart>
     </ResponsiveContainer>
   );
-}
-
-export function MiniRedHud({ hh }: { hh: Punto2 | undefined }) {
-  return <MiniRed hh={hh} />;
 }
