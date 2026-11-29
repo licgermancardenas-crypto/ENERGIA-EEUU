@@ -26,6 +26,7 @@ export const PAGINAS = [
   { ruta: "/mapa/", menu: "Mapa gas", icono: "mapa-pin" },
   { ruta: "/petroleo-red/", menu: "Mapa petróleo", icono: "gota" },
   { ruta: "/shale/", menu: "Shale", icono: "tendencia-sube" },
+  { ruta: "/bateria/", menu: "Batería", icono: "cilindro" },
   { ruta: "/planta/", menu: "Planta", icono: "torre" },
 ] as const;
 
@@ -68,7 +69,7 @@ export function Encabezado({ activa, titulo, bajada, ind }:
           </h1>
           <p className="mt-1 text-[13px] text-[#c9d4e5] max-sm:line-clamp-2 max-sm:text-xs">{bajada}</p>
         </div>
-        <div className="flex flex-col gap-2 lg:w-[980px]">
+        <div className="flex flex-col gap-2 lg:w-[1040px]">
           {/* celular: un solo botón con la página actual que despliega el menú (sin JavaScript) */}
           <details className="group sm:hidden">
             <summary className="flex h-10 cursor-pointer list-none items-center justify-between rounded-lg bg-navy-2 px-3 text-[13px] font-semibold ring-1 ring-[#9db7dd]/60 [&::-webkit-details-marker]:hidden">
@@ -82,7 +83,7 @@ export function Encabezado({ activa, titulo, bajada, ind }:
             </summary>
             <MenuPaginas activa={activa} className="mt-1.5 grid grid-cols-2 gap-1.5" />
           </details>
-          <MenuPaginas activa={activa} className="grid gap-1.5 max-sm:hidden sm:grid-cols-5 xl:grid-cols-10" />
+          <MenuPaginas activa={activa} className="grid gap-1.5 max-sm:hidden sm:grid-cols-5 xl:grid-cols-11" />
           <p className={`rounded-full border border-[#9db7dd]/60 px-4 py-1 text-center text-[13px] max-sm:py-0.5 max-sm:text-[11px] ${estado.ok ? "text-[#8fd3a8]" : "text-[#f0a347]"}`}>
             ● {estado.texto}
           </p>
