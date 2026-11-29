@@ -26,7 +26,7 @@ function mercator(lon: number, lat: number, z: number): [number, number] {
   return [((lon + 180) / 360) * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n];
 }
 
-export function HeroMapa() {
+export function HeroMapa({ blur }: { blur?: string }) {
   const caja = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
 
@@ -146,8 +146,10 @@ export function HeroMapa() {
 
   const set = (fmt: string, anchos = ANCHOS) => anchos.map((w) => `/hero/compuesto-${w}.${fmt} ${w}w`).join(", ");
   return (
-    // fondo degradado mientras carga la imagen (sin salto: mismo tono que el mapa)
-    <div ref={caja} aria-hidden className={`absolute bg-[radial-gradient(ellipse_at_60%_45%,#121a33_0%,#05070f_70%)] ${FLAGS.parallax ? "inset-x-0 -bottom-5 -top-5 will-change-transform" : "inset-0"}`}>
+    // mientras llega la imagen: la misma imagen en miniatura (≈1 KB, va en el HTML) y desenfocada por el
+    // escalado, con el mismo encuadre que object-cover: nunca hay pantalla negra ni salto al cambiar
+    <div ref={caja} aria-hidden className={`absolute bg-[#05070f] bg-cover bg-center ${FLAGS.parallax ? "inset-x-0 -bottom-5 -top-5 will-change-transform" : "inset-0"}`}
+      style={blur ? { backgroundImage: `url(${blur})` } : undefined}>
       <picture>
         <source type="image/avif" media="(max-width: 767px)" srcSet={set("avif", [800, 1600])} sizes="100vw" />
         <source type="image/webp" media="(max-width: 767px)" srcSet={set("webp", [800, 1600])} sizes="100vw" />

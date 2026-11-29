@@ -82,9 +82,15 @@ def main():
         im = Image.alpha_composite(im, capa).convert("RGB")
         im.save(SALIDA / f"compuesto-{w}.webp", quality=72, method=6)
         im.save(SALIDA / f"compuesto-{w}.avif", quality=45)
+    # vista previa diminuta (va dentro del HTML): se ve desde el primer pintado mientras llega la imagen
+    chica = Image.open(SALIDA / "compuesto-800.webp").convert("RGB").resize((48, round(48 * luces.height / luces.width)), Image.LANCZOS)
+    b = io.BytesIO()
+    chica.save(b, "WEBP", quality=50)
+    import base64
+    blur = "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()
     meta = {"fuente": "NASA GIBS, VIIRS_Black_Marble (compuesto 2016)", "endpoint": URL.replace("{z}", str(Z)),
             "zoom": Z, "recuadro": [OESTE, SUR, ESTE, NORTE], "proyeccion": "EPSG:3857",
-            "ancho": luces.width, "alto": luces.height}
+            "ancho": luces.width, "alto": luces.height, "blur": blur}
     (SALIDA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     for f in sorted(SALIDA.iterdir()):
         print(f.name, f.stat().st_size // 1024, "KB")

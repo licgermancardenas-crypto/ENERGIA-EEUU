@@ -1,4 +1,8 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import Link from "next/link";
+import { preload } from "react-dom";
 
 import { HeroMapa } from "@/components/hero-mapa";
 import { BotonPresentacion } from "@/components/historia/boton-presentacion";
@@ -21,7 +25,12 @@ function Hud({ etiqueta, valor, nota }: { etiqueta: string; valor: string; nota:
 }
 const dia = (iso?: string) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : "sin fecha");
 
+const HERO_AVIF = [800, 1600, 2400].map((w) => `/hero/compuesto-${w}.avif ${w}w`).join(", ");
+
 export default function Portada() {
+  // la imagen del hero se pide desde el <head>: llega antes que si el navegador la descubre al leer el cuerpo
+  preload("/hero/compuesto-1600.avif", { as: "image", type: "image/avif", imageSrcSet: HERO_AVIF, imageSizes: "100vw", fetchPriority: "high" });
+  const hero = JSON.parse(readFileSync(path.join(process.cwd(), "public/hero/meta.json"), "utf-8")) as { blur?: string };
   const d = cargarDatos();
   const i = indicadores(d);
   const estado = estadoDatos(i);
@@ -39,7 +48,7 @@ export default function Portada() {
     <>
     <section aria-labelledby="portada-titulo" className="relative min-h-screen overflow-hidden bg-[#05070f] text-white">
       {/* EE. UU. de noche: luces NASA GIBS + red de la EIA + pulsos ilustrativos (components/hero-mapa) */}
-      <HeroMapa />
+      <HeroMapa blur={hero.blur} />
       {/* velo solo detrás del texto: lateral en escritorio, desde abajo en celular */}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#03060d]/90 via-[#03060d]/55 to-transparent max-md:bg-gradient-to-t max-md:from-[#03060d]/95 max-md:via-[#03060d]/70 max-md:to-[#03060d]/10 md:w-[68%]" />
       <div className="relative mx-auto flex min-h-screen max-w-[1280px] flex-col justify-between gap-6 px-6 py-8 max-md:justify-end lg:px-12">
