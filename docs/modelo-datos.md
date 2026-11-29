@@ -46,23 +46,23 @@ erDiagram
         BOOLEAN es_fin_de_semana
     }
     dim_serie {
-        VARCHAR serie_key PK "código EIA + _D/_W/_M"
+        VARCHAR serie_key PK "codigo EIA mas frecuencia"
         VARCHAR serie_eia
         VARCHAR nombre
         VARCHAR descripcion_eia
         VARCHAR unidad
         VARCHAR frecuencia
         VARCHAR dataset
-        VARCHAR sector "petroleo | gas"
+        VARCHAR sector "petroleo o gas"
         VARCHAR categoria
-        VARCHAR tabla_gold "tabla de hechos donde están sus valores"
+        VARCHAR tabla_gold "tabla de hechos de la serie"
         VARCHAR region_key FK
         BIGINT orden
     }
     dim_region {
-        VARCHAR region_key PK "NUS, R31..R35, R48, RGC, YCUOK, ZEU"
+        VARCHAR region_key PK "NUS, R31 a R35, R48 y hubs"
         VARCHAR nombre
-        VARCHAR tipo "pais | region_almacenamiento | agregado | hub_precio"
+        VARCHAR tipo "pais, region, agregado o hub"
     }
     fact_precios_diarios {
         INTEGER fecha_key FK
