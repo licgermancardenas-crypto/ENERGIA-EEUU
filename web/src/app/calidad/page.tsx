@@ -139,6 +139,7 @@ export default function Calidad() {
                 </tr>
               ))}
               {[["Luces nocturnas (Mapa gas)", "VIIRS Black Marble", "compuesto 2016", "NASA GIBS (datos de misión NASA, CC0 salvo indicación)"],
+                ["Timelapse del shale (/shale)", "producción mensual de crudo por estado y Golfo offshore, 2005 a hoy", "descargada con scripts/preparar_shale.py", "EIA API v2, petroleum/crd/crpdn (FPF, EPC0) · estados + offshore = total −0,2 % a −1,4 %"],
                 ["Luces nocturnas (portada)", "VIIRS Black Marble, 84 teselas nivel 6 recortadas a los 48 estados", "compuesto 2016 · descargadas el 28/11/2026", "NASA GIBS (datos de misión NASA, CC0 salvo indicación) · scripts/preparar_hero_luces.py"],
                 ["Pulsos de la portada", "trayectos desde el Henry Hub (animación ilustrativa, no flujo medido)", "misma red que el Mapa gas", "EIA vía HIFLD/DHS · simplificados en la build (data/hero.json)"],
                 ["Foto aérea (Planta 3D)", "USGS Imagery Only (USDA NAIP)", "actualizada a junio de 2024", "USGS The National Map, dominio público"],

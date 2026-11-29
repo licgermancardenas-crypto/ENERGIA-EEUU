@@ -25,6 +25,7 @@ export const PAGINAS = [
   { ruta: "/analisis/", menu: "Análisis", icono: "capas" },
   { ruta: "/mapa/", menu: "Mapa gas", icono: "mapa-pin" },
   { ruta: "/petroleo-red/", menu: "Mapa petróleo", icono: "gota" },
+  { ruta: "/shale/", menu: "Shale", icono: "tendencia-sube" },
   { ruta: "/planta/", menu: "Planta", icono: "torre" },
 ] as const;
 
@@ -81,7 +82,7 @@ export function Encabezado({ activa, titulo, bajada, ind }:
             </summary>
             <MenuPaginas activa={activa} className="mt-1.5 grid grid-cols-2 gap-1.5" />
           </details>
-          <MenuPaginas activa={activa} className="grid gap-1.5 max-sm:hidden sm:grid-cols-5 xl:grid-cols-9" />
+          <MenuPaginas activa={activa} className="grid gap-1.5 max-sm:hidden sm:grid-cols-5 xl:grid-cols-10" />
           <p className={`rounded-full border border-[#9db7dd]/60 px-4 py-1 text-center text-[13px] max-sm:py-0.5 max-sm:text-[11px] ${estado.ok ? "text-[#8fd3a8]" : "text-[#f0a347]"}`}>
             ● {estado.texto}
           </p>
