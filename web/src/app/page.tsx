@@ -4,13 +4,13 @@ import path from "node:path";
 import Link from "next/link";
 import { preload } from "react-dom";
 
-import { HeroMapa } from "@/components/hero-mapa";
+import { HeroMapa, type Latido } from "@/components/hero-mapa";
 import { BotonPresentacion } from "@/components/historia/boton-presentacion";
 import { TendenciaHudDiferida } from "@/components/portada-diferida";
 import { Icono } from "@/components/marco";
 import { etapasHistoria } from "@/lib/historia";
 import { pctTexto, semana } from "@/lib/semana";
-import { cargarDatos } from "@/lib/datos";
+import { cargarDatos, cargarGeo } from "@/lib/datos";
 import { num } from "@/lib/formato";
 import { estadoDatos, indicadores } from "@/lib/indicadores";
 
@@ -30,11 +30,25 @@ const HERO_AVIF = [800, 1600, 2400].map((w) => `/hero/compuesto-${w}.avif ${w}w`
 export default function Portada() {
   // la imagen del hero se pide desde el <head>: llega antes que si el navegador la descubre al leer el cuerpo
   preload("/hero/compuesto-1600.avif", { as: "image", type: "image/avif", imageSrcSet: HERO_AVIF, imageSizes: "100vw", fetchPriority: "high" });
-  const hero = JSON.parse(readFileSync(path.join(process.cwd(), "public/hero/meta.json"), "utf-8")) as { blur?: string };
+  const hero = JSON.parse(readFileSync(path.join(process.cwd(), "public/hero/meta.json"), "utf-8")) as
+    { blur?: string; recuadro: [number, number, number, number]; zoom: number; ancho: number; alto: number };
   const d = cargarDatos();
   const i = indicadores(d);
   const estado = estadoDatos(i);
   const mov = semana(d);
+  // Latido del Henry Hub: último precio diario contra el promedio de los 365 días anteriores (serie RNGWHHD).
+  // Cerca del promedio late lento (2,4 s); cuanto más se aleja, más rápido, hasta 0,8 s con un desvío de 50 % o más.
+  const hhSerie = d.hechos.RNGWHHD_D;
+  const hhUlt = hhSerie.at(-1);
+  const desde = hhUlt ? new Date(new Date(hhUlt[0]).getTime() - 365 * 864e5).toISOString().slice(0, 10) : "";
+  const hhAnio = hhSerie.filter(([f]) => f > desde);
+  const hhProm = hhAnio.reduce((s, [, v]) => s + v, 0) / Math.max(1, hhAnio.length);
+  const hhDesvio = hhUlt && hhProm ? hhUlt[1] / hhProm - 1 : 0;
+  const hubHH = cargarGeo().puntos.hubs.find((h) => h.nombre === "Henry Hub");
+  const latido: Latido | undefined = hhUlt && hubHH ? {
+    periodo: 2.4 - (Math.min(Math.abs(hhDesvio), 0.5) / 0.5) * 1.6, hh: [hubHH.lon, hubHH.lat],
+    base: { recuadro: hero.recuadro, zoom: hero.zoom, ancho: hero.ancho, alto: hero.alto },
+  } : undefined;
   const v = (x: number | null, dec = 0) => (x == null ? "—" : num(x, dec));
   // los mismos 4 KPIs de siempre, ahora con fecha del dato y fuente
   const kpis = [
@@ -48,7 +62,7 @@ export default function Portada() {
     <>
     <section aria-labelledby="portada-titulo" className="relative min-h-screen overflow-hidden bg-[#05070f] text-white">
       {/* EE. UU. de noche: luces NASA GIBS + red de la EIA + pulsos ilustrativos (components/hero-mapa) */}
-      <HeroMapa blur={hero.blur} />
+      <HeroMapa blur={hero.blur} latido={latido} />
       {/* velo solo detrás del texto: lateral en escritorio, desde abajo en celular */}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#03060d]/90 via-[#03060d]/55 to-transparent max-md:bg-gradient-to-t max-md:from-[#03060d]/95 max-md:via-[#03060d]/70 max-md:to-[#03060d]/10 md:w-[68%]" />
       <div className="relative mx-auto flex min-h-screen max-w-[1280px] flex-col justify-between gap-6 px-6 py-8 max-md:justify-end lg:px-12">
@@ -76,6 +90,9 @@ export default function Portada() {
           <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-0.5 w-4 bg-[#f08a4b]" />Oleoductos de crudo (EIA)</span>
           <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-[#f08a4b] ring-1 ring-white" />Henry Hub</span>
           <span>Pulsos: animación ilustrativa, no flujo medido</span>
+          {hhUlt && (
+            <span>El latido del Henry Hub refleja su variación contra el promedio de 12 meses: hoy {hhDesvio > 0 ? "+" : hhDesvio < 0 ? "−" : "±"}{num(Math.abs(hhDesvio) * 100, 1)} % (US$ {num(hhUlt[1], 2)} frente a US$ {num(hhProm, 2)})</span>
+          )}
           <span>Luces nocturnas: NASA GIBS, VIIRS Black Marble 2016</span>
         </p>
       </div>

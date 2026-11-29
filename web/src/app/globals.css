@@ -109,3 +109,18 @@ body {
 /* B4: modo presentación de la portada: sin botones ni cursor */
 html.presentando, html.presentando * { cursor: none !important; }
 html.presentando [data-ocultar-en-presentacion] { display: none !important; }
+
+/* Latido del Henry Hub en la portada: dos anillos que se expanden; el período lo fija el dato */
+.hh-latido { width: 0; height: 0; }
+.hh-latido::before, .hh-latido::after {
+  content: ""; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 9999px;
+  border: 3px solid rgb(255 160 90 / 0.95); box-shadow: 0 0 14px rgb(240 138 75 / 0.8);
+  animation: hh-latido var(--periodo, 2.4s) cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+.hh-latido::after { animation-delay: calc(var(--periodo, 2.4s) / 2); }
+.hh-latido[data-pausa="si"]::before, .hh-latido[data-pausa="si"]::after { animation-play-state: paused; }
+@keyframes hh-latido { from { transform: scale(0.5); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hh-latido::before { animation: none; transform: scale(1.4); opacity: 0.85; }
+  .hh-latido::after { display: none; }
+}

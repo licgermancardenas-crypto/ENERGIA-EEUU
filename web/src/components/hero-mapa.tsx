@@ -26,7 +26,15 @@ function mercator(lon: number, lat: number, z: number): [number, number] {
   return [((lon + 180) / 360) * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n];
 }
 
-export function HeroMapa({ blur }: { blur?: string }) {
+export interface Latido {
+  /** segundos por latido (más corto = el precio está más lejos de su promedio de 12 meses) */
+  periodo: number;
+  hh: [number, number];
+  base: { recuadro: [number, number, number, number]; zoom: number; ancho: number; alto: number };
+}
+
+export function HeroMapa({ blur, latido }: { blur?: string; latido?: Latido }) {
+  const halo = useRef<HTMLSpanElement>(null);
   const caja = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
 
@@ -42,6 +50,30 @@ export function HeroMapa({ blur }: { blur?: string }) {
     return () => { window.removeEventListener("scroll", alScroll); cancelAnimationFrame(raf); };
   }, []);
 
+  // ---- latido del Henry Hub: se ubica sobre el punto del Henry Hub de la imagen y se pausa fuera de pantalla
+  useEffect(() => {
+    const el = caja.current, h = halo.current;
+    if (!el || !h || !latido) return;
+    const { recuadro: [o, , , n], zoom, ancho, alto } = latido.base;
+    const ubicar = () => {
+      const W = el.clientWidth, H = el.clientHeight;
+      const k = Math.max(W / ancho, H / alto), ox = (W - ancho * k) / 2, oy = (H - alto * k) / 2;
+      const [x0, y0] = mercator(o, n, zoom), [x, y] = mercator(latido.hh[0], latido.hh[1], zoom);
+      h.style.left = `${(x - x0) * k + ox}px`;
+      h.style.top = `${(y - y0) * k + oy}px`;
+      h.style.opacity = "1";
+    };
+    ubicar();
+    const ro = new ResizeObserver(ubicar);
+    ro.observe(el);
+    let enPantalla = true;
+    const pausar = () => { h.dataset.pausa = enPantalla && document.visibilityState === "visible" ? "no" : "si"; };
+    const io = new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; pausar(); });
+    io.observe(el);
+    document.addEventListener("visibilitychange", pausar);
+    return () => { ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", pausar); };
+  }, [latido]);
+
   // pulsos: después del primer pintado, solo en escritorio y con movimiento permitido
   useEffect(() => {
     const cv = lienzo.current;
@@ -50,7 +82,7 @@ export function HeroMapa({ blur }: { blur?: string }) {
     const ctx = cv.getContext("2d");
     if (!ctx) return; // sin canvas: queda la imagen estática
     let vivo = true, raf = 0, visible = true, datos: DatosHero | null = null;
-    let pts = new Float32Array(0), km = new Float32Array(0), cortes: number[] = [], hh: [number, number] | null = null;
+    let pts = new Float32Array(0), km = new Float32Array(0), cortes: number[] = [];
 
     const proyectar = () => {
       if (!datos) return;
@@ -72,7 +104,6 @@ export function HeroMapa({ blur }: { blur?: string }) {
         for (const p of tr) { const [x, y] = a(p[0], p[1]); pts[2 * i] = x; pts[2 * i + 1] = y; km[i] = p[2]; i++; }
       }
       cortes.push(i);
-      hh = datos.hh ? a(datos.hh[0], datos.hh[1]) : null;
     };
 
     const ESTELA = 420, VEL = 520; // km "de animación" por segundo: ilustrativo, no es velocidad del gas
@@ -102,14 +133,6 @@ export function HeroMapa({ blur }: { blur?: string }) {
         }
       }
       grupos.forEach((g, n) => { ctx.strokeStyle = `rgba(180,225,255,${(((n + 1) / NIVELES) * 0.85).toFixed(2)})`; ctx.stroke(g); });
-      // halo pulsante del Henry Hub
-      if (hh) {
-        const f = ((ms / 1000) % 2.2) / 2.2;
-        ctx.globalCompositeOperation = "source-over";
-        ctx.strokeStyle = `rgba(240,138,75,${(0.8 * (1 - f)).toFixed(2)})`;
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(hh[0], hh[1], 8 + 34 * f, 0, Math.PI * 2); ctx.stroke();
-      }
     };
 
     const arrancar = async () => {
@@ -159,6 +182,11 @@ export function HeroMapa({ blur }: { blur?: string }) {
         <img src="/hero/compuesto-1600.webp" alt="" fetchPriority="high" decoding="async"
           className="absolute inset-0 h-full w-full object-cover" />
       </picture>
+      {latido && (
+        // halo del Henry Hub: el ritmo sale de la variación real del precio contra su promedio de 12 meses
+        <span ref={halo} className="hh-latido pointer-events-none absolute z-[1] opacity-0" data-pausa="no"
+          style={{ ["--periodo" as string]: `${latido.periodo.toFixed(2)}s` }} />
+      )}
       <canvas ref={lienzo} className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-1000 max-md:hidden" />
     </div>
   );
