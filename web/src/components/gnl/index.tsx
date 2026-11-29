@@ -21,6 +21,9 @@ type Mundo = { type: "FeatureCollection"; features: { properties: { k: string };
 
 const fmt = (v: number, d = 0) => new Intl.NumberFormat("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 const OTROS: Terminal = { k: "OTROS", nombre: "Otros puntos (camión o contenedor)", lon: -97, lat: 30, aprox: true };
+// la EIA publica para algunos países (2019-2022) un total mayor que la suma de sus filas por terminal:
+// esa diferencia sale de un punto de referencia en la Costa del Golfo y se rotula como no informada
+const SIN_TERMINAL: Terminal = { k: "SIN_TERMINAL", nombre: "Terminal no informada por la EIA", lon: -92.5, lat: 29.6, aprox: true };
 
 export function GloboGNL() {
   const modo = useModoMapa();
@@ -41,7 +44,7 @@ export function GloboGNL() {
   const a = anio ?? datos?.f.anios.at(-1) ?? "";
   const arcos = useMemo(() => {
     if (!datos) return [];
-    const term = new Map([...datos.f.terminales, OTROS].map((t) => [t.k, t]));
+    const term = new Map([...datos.f.terminales, OTROS, SIN_TERMINAL].map((t) => [t.k, t]));
     return datos.f.flujos.flatMap((x) => {
       const v = x.v[a], t = term.get(x.t), p = datos.f.paises[x.p];
       if (!v || !t || !p) return [];
