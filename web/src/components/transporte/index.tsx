@@ -144,7 +144,7 @@ export function TransporteCrudo({ datos }: { datos: DatosTransporte }) {
               {delAnio.slice().sort((p, q) => q.v - p.v).slice(0, 8).map((r) => (
                 <li key={`${r.o}-${r.d}-${r.modo}`} className="grid grid-cols-[minmax(0,1fr)_64px] items-center gap-2">
                   <span className="min-w-0">
-                    <span className="block truncate text-[#e9dccf]">{reg.get(r.o)!.nombre} → {reg.get(r.d)!.nombre}</span>
+                    <span className="block truncate text-[#e9dccf]">{reg.get(r.o)!.nombre} → {reg.get(r.d)!.nombre} <span className="text-[#9db7dd]">· {r.modo}</span></span>
                     <span className="mt-0.5 block h-1.5 rounded-sm" style={{ width: `${(r.v / maxRuta) * 100}%`, background: COLOR[r.modo] }} />
                   </span>
                   <span className="cifra text-right">{fmt(r.v)}</span>
