@@ -6,11 +6,10 @@ import { cargarDatos } from "@/lib/datos";
 import { pctTexto, semana } from "@/lib/semana";
 
 export const dynamic = "force-static";
-export const alt = "Pulso Energético de EE. UU.: la semana en 30 segundos, con datos de la EIA";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
-export default function Imagen() {
+// se sirve como /og-semana.png (con extensión: Vercel la entrega como image/png y sin redirección)
+export function GET() {
   const mov = semana(cargarDatos());
   return new ImageResponse(
     (
