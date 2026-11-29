@@ -97,12 +97,12 @@ jobs:
       - name: Exportar JSON del dashboard
         run: python -m eia_pulso export-web --out web/public/data
 
-      - name: Actualizar shale, batería y GNL (series largas fuera del pipeline)
+      - name: Actualizar shale, batería, GNL y transporte (series largas fuera del pipeline)
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         # Cada script escribe su JSON solo al final; si uno falla, queda el JSON anterior y la corrida sigue.
         run: |
-          for s in preparar_shale preparar_bateria preparar_gnl; do
+          for s in preparar_shale preparar_bateria preparar_gnl preparar_transporte; do
             python "scripts/$s.py" || echo "::warning::$s falló: se conserva el JSON anterior"
           done
 
@@ -118,9 +118,9 @@ jobs:
           npm ci --no-audit --no-fund
           # si los datos nuevos del shale, la batería o el GNL no pasan sus controles de coherencia,
           # se vuelve a la versión anterior de esos archivos (no frenan la actualización diaria)
-          if ! npx vitest run src/lib/__tests__/shale.test.ts src/lib/__tests__/bateria.test.ts src/lib/__tests__/gnl.test.ts; then
-            echo "::warning::Shale, batería o GNL no pasaron sus controles: se conservan los datos anteriores"
-            git checkout -- public/data/petroleo/shale.json public/data/bateria.json public/data/gnl
+          if ! npx vitest run src/lib/__tests__/shale.test.ts src/lib/__tests__/bateria.test.ts src/lib/__tests__/gnl.test.ts src/lib/__tests__/transporte.test.ts; then
+            echo "::warning::Shale, batería, GNL o transporte no pasaron sus controles: se conservan los datos anteriores"
+            git checkout -- public/data/petroleo/shale.json public/data/bateria.json public/data/gnl public/data/transporte.json
           fi
           npm test
           npm run build

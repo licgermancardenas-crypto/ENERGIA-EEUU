@@ -124,3 +124,8 @@ html.presentando [data-ocultar-en-presentacion] { display: none !important; }
   .hh-latido::before { animation: none; transform: scale(1.4); opacity: 0.85; }
   .hh-latido::after { display: none; }
 }
+
+/* Transporte: trazo ILUSTRATIVO que avanza sobre las flechas entre regiones */
+.flujo-ilustrativo { stroke-dasharray: 4 26; animation: flujo-avanza 1.6s linear infinite; }
+@keyframes flujo-avanza { to { stroke-dashoffset: -30; } }
+@media (prefers-reduced-motion: reduce) { .flujo-ilustrativo { animation: none; display: none; } }

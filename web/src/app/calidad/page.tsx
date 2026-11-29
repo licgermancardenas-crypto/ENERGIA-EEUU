@@ -139,6 +139,7 @@ export default function Calidad() {
                 </tr>
               ))}
               {[["Luces nocturnas (Mapa gas)", "VIIRS Black Marble", "compuesto 2016", "NASA GIBS (datos de misión NASA, CC0 salvo indicación)"],
+                ["Cómo viaja el petróleo (/transporte)", "crudo entre las 5 regiones por ducto, barco y tren, mensual desde 2010", "descargada con scripts/preparar_transporte.py", "EIA API v2, petroleum/move/pipe, tb y rail · control contra petroleum/move/ptb"],
                 ["Globo del GNL (/gnl)", "exportaciones anuales de GNL por terminal y país, 2016 a 2025", "descargada con scripts/preparar_gnl.py", "EIA API v2, natural-gas/move/poe2 (ENG) · suma de arcos = total de EE. UU. · países: Natural Earth (dominio público)"],
                 ["La batería del país (/bateria)", "gas almacenado semanal por región, 2015 a hoy", "descargada con scripts/preparar_bateria.py", "EIA API v2, natural-gas/stor/wkly · regiones suman el Lower 48 · rango de 5 años calculado por el sitio"],
                 ["Timelapse del shale (/shale)", "producción mensual de crudo por estado y Golfo offshore, 2005 a hoy", "descargada con scripts/preparar_shale.py", "EIA API v2, petroleum/crd/crpdn (FPF, EPC0) · estados + offshore = total −0,2 % a −1,4 %"],
