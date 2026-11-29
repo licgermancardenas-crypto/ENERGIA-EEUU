@@ -24,7 +24,8 @@ export function VistaAerea({ lon, lat, nombre }: { lon: number; lat: number; nom
   const metros = (W * 40075016 * Math.cos((lat * Math.PI) / 180)) / (256 * 2 ** z);
   return (
     <figure className="grid gap-1.5">
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#0b1f3a] ring-1 ring-white/15"
+      {/* overflow-clip (no hidden): un contenedor "hidden" igual se puede desplazar al hacer foco y el punto dejaba de quedar centrado */}
+      <div className="relative aspect-[16/10] w-full overflow-clip rounded-lg bg-[#0b1f3a] ring-1 ring-white/15"
         role="img" aria-label={`Foto aérea alrededor de la terminal ${nombre}`}>
         {mosaicos.map(({ x, y }) => (
           // export estático: los mosaicos vienen del servidor del USGS tal cual
