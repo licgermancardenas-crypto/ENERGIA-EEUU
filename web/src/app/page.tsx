@@ -70,19 +70,20 @@ export default function Portada() {
           <p className="text-xs font-semibold tracking-wide text-cian">PULSO ENERGÉTICO DE EE. UU.</p>
           <h1 id="portada-titulo" className="mt-2 text-4xl font-semibold leading-tight sm:text-5xl">El pulso del petróleo<br />y el gas natural</h1>
           <p className="mt-3 text-sm text-[#d5deec]">Datos oficiales de la EIA · se actualizan a diario · Autor: Germán Cárdenas</p>
-          <div className="mt-6 grid grid-cols-2 gap-3">
-            {kpis.map((k) => <Hud key={k.etiqueta} {...k} />)}
-          </div>
-          <p className={`mt-3 inline-block rounded-full bg-[#03060d]/70 px-3 py-1 text-xs ring-1 ring-white/20 ${estado.ok ? "text-[#8fd3a8]" : "text-[#f0a347]"}`}>
-            ● {estado.texto}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          {/* acción principal arriba: visible sin scroll en 1280×551, 1440×900 y 390×844 */}
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link href="/resumen/"
               className="rounded-xl bg-gas px-8 py-3 text-base font-semibold text-white ring-1 ring-cian transition-colors hover:bg-[#2f7ddb] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Entrar al tablero →
             </Link>
             <BotonPresentacion />
           </div>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            {kpis.map((k) => <Hud key={k.etiqueta} {...k} />)}
+          </div>
+          <p className={`mt-3 inline-block rounded-full bg-[#03060d]/70 px-3 py-1 text-xs ring-1 ring-white/20 ${estado.ok ? "text-[#8fd3a8]" : "text-[#f0a347]"}`}>
+            ● {estado.texto}
+          </p>
         </div>
         {/* leyenda sobre fondo oscuro semitransparente: legible aunque caiga sobre zonas con mucha luz */}
         <p className="flex max-w-[780px] flex-wrap items-center gap-x-4 gap-y-1 self-start rounded-lg bg-[#03060d]/85 px-3 py-2 text-[11px] text-[#dbe4f0] ring-1 ring-white/10 backdrop-blur-sm">
