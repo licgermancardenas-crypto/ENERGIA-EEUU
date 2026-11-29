@@ -6,7 +6,11 @@ import { Encabezado } from "@/components/marco";
 import { cargarDatos } from "@/lib/datos";
 import { indicadores } from "@/lib/indicadores";
 
-export const metadata = { title: "La batería del país · Pulso Energético de EE. UU." };
+export const metadata = {
+  title: "La batería del país · Pulso Energético de EE. UU.",
+  openGraph: { images: [{ url: "/og-bateria.png", width: 1200, height: 630, alt: "La batería del país, con datos de la EIA" }] },
+  twitter: { card: "summary_large_image", images: ["/og-bateria.png"] },
+};
 
 interface Bateria {
   fuente: string; unidad: string; fecha_descarga: string; semanas: string[];

@@ -6,7 +6,11 @@ import { Encabezado } from "@/components/marco";
 import { cargarDatos } from "@/lib/datos";
 import { indicadores } from "@/lib/indicadores";
 
-export const metadata = { title: "El gas de EE. UU. al mundo · Pulso Energético de EE. UU." };
+export const metadata = {
+  title: "El gas de EE. UU. al mundo · Pulso Energético de EE. UU.",
+  openGraph: { images: [{ url: "/og-gnl.png", width: 1200, height: 630, alt: "El gas de EE. UU. al mundo, con datos de la EIA" }] },
+  twitter: { card: "summary_large_image", images: ["/og-gnl.png"] },
+};
 
 export default function PaginaGNL() {
   const i = indicadores(cargarDatos());

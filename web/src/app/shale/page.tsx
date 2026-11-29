@@ -8,7 +8,11 @@ import { type DatosShale, ShaleTimelapse } from "@/components/shale";
 import { cargarDatos, cargarGeo } from "@/lib/datos";
 import { indicadores } from "@/lib/indicadores";
 
-export const metadata = { title: "La revolución del shale · Pulso Energético de EE. UU." };
+export const metadata = {
+  title: "La revolución del shale · Pulso Energético de EE. UU.",
+  openGraph: { images: [{ url: "/og-shale.png", width: 1200, height: 630, alt: "La revolución del shale, con datos de la EIA" }] },
+  twitter: { card: "summary_large_image", images: ["/og-shale.png"] },
+};
 
 const W = 960, H = 560;
 // Golfo de México federal (offshore): punto de referencia en el mar, frente a Luisiana (no es un dato)
