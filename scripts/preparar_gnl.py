@@ -63,8 +63,16 @@ def redondear(c, n=1):
     return [redondear(x, n) for x in c] if isinstance(c[0], list) else [round(c[0], n), round(c[1], n)]
 
 
+NE_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson"
+
+
 def main() -> int:
     filas = bajar()
+    if not NE.exists():  # en GitHub Actions no está la descarga local: se baja la misma capa pública
+        NE.parent.mkdir(parents=True, exist_ok=True)
+        r = requests.get(NE_URL, timeout=120)
+        r.raise_for_status()
+        NE.write_bytes(r.content)
     ne = json.loads(NE.read_text(encoding="utf-8"))
     paises_ne = {}
     for f in ne["features"]:
