@@ -103,7 +103,7 @@ export default function Portada() {
         <div className="hud p-4">
           <p id="wti-titulo" className="text-[11px] font-semibold tracking-wide text-cian">WTI · ÚLTIMOS 12 MESES</p>
           <p className="text-xs text-[#9db7dd]">US$ por barril · EIA (RWTC), dato diario</p>
-          <TendenciaHudDiferida datos={d.hechos.RWTC_D} />
+          <TendenciaHudDiferida datos={d.hechos.RWTC_D.slice(-300)} />
         </div>
       </div>
     </section>
