@@ -124,7 +124,7 @@ export function BateriaGas({ datos }: { datos: DatosBateria }) {
           <path d={g.linea(ultimo)} fill="none" stroke="#f08a4b" strokeWidth={2.2} />
           {k >= 0 && k < 52 && <circle cx={g.x(k)} cy={g.y(ultimo[k])} r={5} fill="#f08a4b" stroke="#fff" strokeWidth={1.5} />}
           {[0, 13, 26, 39, 51].map((s) => (
-            <text key={s} x={g.x(s)} y={H - 6} textAnchor="middle" fontSize={11} fill="#9db7dd">{dia(datos.semanas[inicioAnio + s]).slice(3)}</text>
+            <text key={s} x={g.x(s)} y={H - 6} textAnchor={s === 0 ? "start" : s === 51 ? "end" : "middle"} fontSize={11} fill="#9db7dd">{dia(datos.semanas[inicioAnio + s]).slice(3)}</text>
           ))}
         </svg>
         <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#9db7dd]">

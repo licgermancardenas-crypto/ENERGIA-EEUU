@@ -40,7 +40,7 @@ function MenuPaginas({ activa, className }: { activa: Menu; className: string })
         const on = p.menu === activa;
         return (
           <Link key={p.ruta} href={p.ruta} aria-current={on ? "page" : undefined}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-semibold transition-colors ${on
+            className={`flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-[13px] font-semibold transition-colors xl:gap-1 xl:px-1.5 xl:text-[12px] ${on
               ? "bg-gas text-white ring-1 ring-[#9db7dd]"
               : "bg-navy-2 text-[#c9d4e5] hover:bg-[#23446f] hover:text-white"}`}>
             <Icono nombre={p.icono} color={on ? "#fff" : "#c9d4e5"} tam={15} />

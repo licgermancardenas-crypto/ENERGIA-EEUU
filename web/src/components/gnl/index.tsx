@@ -145,7 +145,7 @@ export function GloboGNL() {
           <p className="cifra text-4xl font-semibold">{a}</p>
           {total > 0 && <p className="cifra text-sm text-[#e9dccf]"><b className="text-white">{bcf(total)}</b> Bcf a {ranking.length} países</p>}
         </div>
-        <canvas ref={lienzo} className="aspect-square w-full cursor-grab touch-none active:cursor-grabbing"
+        <canvas ref={lienzo} className="mx-auto aspect-square w-full max-w-[min(100%,78vh)] cursor-grab touch-none active:cursor-grabbing"
           role="img" aria-label={`Globo con las exportaciones de gas natural licuado de EE. UU. en ${a}: arcos desde las terminales hacia ${ranking.length} países. El ranking está al costado.`} />
         {!datos && <p className="absolute inset-0 grid place-items-center text-sm text-[#9db7dd]">Cargando el globo…</p>}
         <figcaption className="mt-1 text-[11px] text-[#b9a999]">

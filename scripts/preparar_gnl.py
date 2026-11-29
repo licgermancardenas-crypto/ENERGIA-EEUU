@@ -38,7 +38,7 @@ TERMINALES = {"YSPL": "Sabine Pass", "YCRP": "Corpus Christi", "YCAM": "Cameron 
 EXTRA = {"NBA": ("BHR", "Baréin", 50.58, 26.22), "NSN": ("SGP", "Singapur", 103.82, 1.35),
          "NBB": ("BRB", "Barbados", -59.6, 13.1), "NAC": ("ATG", "Antigua y Barbuda", -61.85, 17.12),
          "NM6": ("MLT", "Malta", 14.51, 35.9)}
-APROX = {"Plaquemines": (-89.62, 29.43, "Plaquemines, LA (ubicación aproximada: parroquia de Plaquemines)")}
+APROX = {"Plaquemines": (-89.62, 29.43, "Plaquemines, LA (aprox.)")}
 
 
 def bajar() -> list[dict]:
