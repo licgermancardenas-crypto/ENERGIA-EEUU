@@ -127,7 +127,7 @@ export function DistribucionCiudad({ datos }: { datos: DatosDistribucion }) {
           <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full bg-[#f08a4b]" />Terminal de distribución (EIA-815)</span>
           <span className="inline-flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 bg-[#8a6fd6]" />Poliducto de productos (EIA)</span>
           {ciudad && <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 bg-[#5fb3e6]" />Refinería más cercana</span>}
-          <span>Alaska, Hawái y los territorios no entran en este mapa (sí en el buscador).</span>
+          <span>Alaska y Hawái van en recuadros, a otra escala. Puerto Rico, Islas Vírgenes y Guam no entran en el mapa (sí en el buscador).</span>
         </figcaption>
       </figure>
 
