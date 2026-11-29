@@ -91,6 +91,29 @@ def main() -> int:
         t = TERMINALES.get(punto, "OTROS")
         flujos[(t, iso)][a] = flujos[(t, iso)].get(a, 0) + v
 
+    # Algunos años (2019-2022) la suma de filas terminal -> país queda por debajo del total nacional de
+    # la EIA porque faltan filas de algunos países. Ese año, si la diferencia entre el total publicado
+    # por país y sus filas explica el faltante nacional (±1 %), se agrega como "terminal no informada".
+    # En años donde los totales por país suman de más (2024-2025) no se toca nada.
+    no_inf = 0.0
+    for a in sorted({a for v in flujos.values() for a in v}):
+        nac = total_pais["_EEUU"].get(a, 0)
+        falta = nac - sum(v.get(a, 0) for v in flujos.values())
+        if falta <= 1:
+            continue
+        restos = {}
+        for iso, por_anio in total_pais.items():
+            if iso != "_EEUU" and por_anio.get(a):
+                r = por_anio[a] - sum(v.get(a, 0) for (t2, i2), v in flujos.items() if i2 == iso)
+                if r > 0.5:
+                    restos[iso] = r
+        if abs(sum(restos.values()) - falta) / falta < 0.01:
+            for iso, r in restos.items():
+                flujos[("SIN_TERMINAL", iso)][a] = r
+            no_inf += sum(restos.values())
+        else:
+            print(f"{a}: faltan {falta:,.0f} MMcf sin poder asignarlos por país (no se agregan)")
+    print(f"volumen con terminal no informada (todos los años): {no_inf:,.0f} MMcf")
     terminales = []
     for nombre in sorted(set(TERMINALES.values())):
         if nombre in sitio:
@@ -108,6 +131,7 @@ def main() -> int:
         "sin_ubicacion": sin_pais,
         "flujos": [{"t": t, "p": iso, "v": v} for (t, iso), v in sorted(flujos.items())],
         "total_por_pais": total_pais,
+        "nota_sin_terminal": "SIN_TERMINAL: diferencia entre el total que la EIA publica por país y la suma de sus filas por terminal.",
         "nota": "OTROS agrupa los puntos de salida terrestres (camión o contenedor por la frontera).",
     }
     SALIDA.mkdir(parents=True, exist_ok=True)

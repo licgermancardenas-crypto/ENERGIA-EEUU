@@ -22,7 +22,8 @@ export default function PaginaGNL() {
           <p>Fuente: {f.fuente}. Datos descargados el {dd}/{m}/{a}. La suma de los arcos de cada año coincide con el total de exportaciones de GNL de EE. UU. que publica la EIA (diferencia de redondeo).</p>
           <p>Terminales: capa de GNL de la EIA que usa el sitio; Plaquemines (LA) no está en esa capa y se ubica en su parroquia, de forma aproximada.
             Países: Natural Earth 1:110m (dominio público); Baréin, Singapur, Barbados, Antigua y Barbuda y Malta se ubican en su capital.
-            &quot;Otros puntos&quot; agrupa salidas terrestres por camión o contenedor.</p>
+            &quot;Otros puntos&quot; agrupa salidas terrestres por camión o contenedor. Entre 2019 y 2022 la EIA publica para algunos países
+            (por ejemplo México y Portugal) un total mayor que la suma de sus filas por terminal: esa diferencia figura como &quot;Terminal no informada por la EIA&quot;.</p>
         </section>
       </main>
       <footer className="mx-auto w-full max-w-[1400px] px-4 pb-5 text-xs text-[#b9a999]">

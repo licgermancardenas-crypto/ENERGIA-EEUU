@@ -17,7 +17,7 @@ describe("globo del GNL", () => {
 
   it("todos los destinos y terminales tienen ubicación", () => {
     expect(f.sin_ubicacion).toEqual([]);
-    const terms = new Set([...f.terminales.map((t: { k: string }) => t.k), "OTROS"]);
+    const terms = new Set([...f.terminales.map((t: { k: string }) => t.k), "OTROS", "SIN_TERMINAL"]);
     for (const x of f.flujos) {
       expect(f.paises[x.p], x.p).toBeTruthy();
       expect(terms.has(x.t), x.t).toBe(true);
