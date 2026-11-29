@@ -90,6 +90,8 @@ flowchart LR
     SM --> PBI
 ```
 
+**Modelo de datos:** diagrama entidad-relación de Gold (7 tablas de hechos, 3 dimensiones y tablas auxiliares) y contratos de los JSON de las páginas nuevas en [docs/modelo-datos.md](docs/modelo-datos.md).
+
 **Reglas del pipeline**
 
 - **Bronze**
