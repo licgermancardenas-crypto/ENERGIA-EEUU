@@ -7,6 +7,7 @@ import { useState } from "react";
 
 const URL = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}";
 const W = 512, H = 320; // recuadro lógico (relación 16:10)
+const Z_MAX = 16; // el servicio del USGS no tiene mosaicos más allá del nivel 16 (devuelve 404)
 
 function mercator(lon: number, lat: number, z: number): [number, number] {
   const n = 256 * 2 ** z, s = Math.sin((lat * Math.PI) / 180);
@@ -17,9 +18,11 @@ export function VistaAerea({ lon, lat, nombre }: { lon: number; lat: number; nom
   const [z, setZ] = useState(16);
   const [cx, cy] = mercator(lon, lat, z);
   const x0 = cx - W / 2, y0 = cy - H / 2;
+  // "Cerca" (nivel 17) usa los mosaicos del 16 ampliados al doble: el USGS no publica más detalle
+  const zt = Math.min(z, Z_MAX), lado = 256 * 2 ** (z - zt);
   const mosaicos: { x: number; y: number }[] = [];
-  for (let tx = Math.floor(x0 / 256); tx <= Math.floor((x0 + W) / 256); tx++)
-    for (let ty = Math.floor(y0 / 256); ty <= Math.floor((y0 + H) / 256); ty++) mosaicos.push({ x: tx, y: ty });
+  for (let tx = Math.floor(x0 / lado); tx <= Math.floor((x0 + W) / lado); tx++)
+    for (let ty = Math.floor(y0 / lado); ty <= Math.floor((y0 + H) / lado); ty++) mosaicos.push({ x: tx, y: ty });
   // metros que abarca el ancho del recuadro, para la escala
   const metros = (W * 40075016 * Math.cos((lat * Math.PI) / 180)) / (256 * 2 ** z);
   return (
@@ -31,9 +34,9 @@ export function VistaAerea({ lon, lat, nombre }: { lon: number; lat: number; nom
           // export estático: los mosaicos vienen del servidor del USGS tal cual
           // eslint-disable-next-line @next/next/no-img-element
           <img key={`${z}-${x}-${y}`} alt="" loading="lazy" decoding="async" draggable={false}
-            src={URL.replace("{z}", String(z)).replace("{y}", String(y)).replace("{x}", String(x))}
+            src={URL.replace("{z}", String(zt)).replace("{y}", String(y)).replace("{x}", String(x))}
             className="absolute max-w-none select-none"
-            style={{ left: `${((x * 256 - x0) / W) * 100}%`, top: `${((y * 256 - y0) / H) * 100}%`, width: `${(256 / W) * 100}%`, height: `${(256 / H) * 100}%` }} />
+            style={{ left: `${((x * lado - x0) / W) * 100}%`, top: `${((y * lado - y0) / H) * 100}%`, width: `${(lado / W) * 100}%`, height: `${(lado / H) * 100}%` }} />
         ))}
         {/* punto de la terminal según la EIA */}
         <span aria-hidden className="absolute left-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#f08a4b] shadow-[0_0_0_2px_rgba(0,0,0,.6)]" />
