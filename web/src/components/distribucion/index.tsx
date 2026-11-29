@@ -9,6 +9,8 @@ import { useMemo, useRef, useState } from "react";
 
 import { ESTADOS, REGIONES_PADD } from "@/lib/estados-us";
 
+import { VistaAerea } from "./vista-aerea";
+
 export interface DatosDistribucion {
   ancho: number; alto: number; escala: number; traslado: [number, number];
   contorno: string; poliductos: string;
@@ -161,6 +163,9 @@ export function DistribucionCiudad({ datos }: { datos: DatosDistribucion }) {
               <p className="text-[11px] font-semibold tracking-wide text-[#f08a4b]">TERMINAL DE DISTRIBUCIÓN MÁS CERCANA</p>
               <p><b>{res.terms[0].t.empresa}</b> · {res.terms[0].t.sitio}, {res.terms[0].t.ciudad}</p>
               <p className="text-[#9db7dd]">a <span className="cifra text-white">{fmt(res.terms[0].d)}</span> km en línea recta · {res.cerca50 === 1 ? "1 terminal" : `${fmt(res.cerca50)} terminales`} a menos de 50 km</p>
+              <div className="mt-2">
+                <VistaAerea key={`${res.terms[0].t.lon},${res.terms[0].t.lat}`} lon={res.terms[0].t.lon} lat={res.terms[0].t.lat} nombre={`${res.terms[0].t.empresa} · ${res.terms[0].t.sitio}`} />
+              </div>
             </div>
             <div>
               <p className="text-[11px] font-semibold tracking-wide text-[#8a6fd6]">POLIDUCTO MÁS CERCANO</p>
