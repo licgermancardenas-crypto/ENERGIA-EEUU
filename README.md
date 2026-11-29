@@ -16,10 +16,11 @@ Autor: **Germán Cárdenas** · Licencia MIT
 | Pieza | Dónde | Qué hace |
 |---|---|---|
 | Pipeline local | `src/eia_pulso/` | Descarga 10 datasets de la EIA y arma la carga histórica acumulativa (append-only, sin duplicados). Publica un modelo estrella en Parquet y DuckDB. |
-| Dashboard web | `web/` | Next.js con export estático, Tailwind y Recharts, en Vercel. Lee JSON generados desde Gold. |
+| Sitio web | `web/` | Next.js con export estático, en Vercel: 14 páginas, mapas (MapLibre, deck.gl, d3-geo) y una planta 3D. Lee JSON generados desde Gold y desde los scripts de `scripts/`. Ver [docs/sitio-web.md](docs/sitio-web.md). |
 | Fabric | `fabric/` | Notebooks PySpark/Delta (`NB01_Silver`, `NB02_Gold`) con `MERGE` real, y la guía de Lakehouse, pipeline de Data Factory y refresh. |
 | Power BI | `powerbi/`, `dax/`, `assets/icons/` | Especificación del informe, 55 medidas DAX, tema visual y valores para validar; 27 íconos SVG propios y 35 medidas de imagen (`dax/iconos.dax`). |
-| Automatización | `.github/workflows/` | Corrida diaria (pipeline → JSON → deploy) y CI de tests y lint. |
+| Series largas y capas | `scripts/preparar_*.py` | Producción por estado, almacenamiento de gas, GNL, transporte entre regiones, localidades del Census, mapa nocturno del hero e imágenes. Cada una con sus controles de coherencia. |
+| Automatización | `.github/workflows/` | Corrida diaria (pipeline → series largas → JSON → deploy) y CI de tests y lint. |
 
 ### Datasets (solo petróleo y gas natural)
 
@@ -37,6 +38,20 @@ Autor: **Germán Cárdenas** · Licencia MIT
 
 Todas las rutas y series se verificaron contra la API real. Ojo con una trampa: Henry Hub está en `natural-gas/pri/fut`, no en `pri/sum`.
 
+### Series largas fuera del pipeline (scripts)
+
+Algunas páginas necesitan más historia o más detalle que el pipeline. Las bajan scripts propios, que la corrida diaria también ejecuta:
+
+| Script | Ruta EIA v2 / fuente | Qué baja | Control de coherencia |
+|---|---|---|---|
+| `preparar_shale.py` | `petroleum/crd/crpdn` | Producción mensual de crudo por estado y Golfo offshore, desde 2005 | Estados + offshore a menos de 2 % del total nacional |
+| `preparar_bateria.py` | `natural-gas/stor/wkly` | Gas almacenado semanal por región, desde 2015 | Las 5 regiones suman el Lower 48 |
+| `preparar_gnl.py` | `natural-gas/move/poe2` (+ Natural Earth) | Exportaciones anuales de GNL por terminal y país, desde 2016 | Los arcos suman el total de EE. UU. |
+| `preparar_transporte.py` | `petroleum/move/pipe`, `tb`, `rail`, `ptb` | Crudo y productos entre las 5 regiones (PADD) por ducto, barco y tren, desde 2010 | Los tres medios coinciden con el total combinado de la EIA |
+| `preparar_ciudades.py` | U.S. Census, Gazetteer 2024 | 32.333 localidades con coordenadas (buscador de `/distribucion`) | Estados y coordenadas válidos |
+
+Si un script falla o sus datos no pasan los tests, la corrida conserva el archivo anterior y sigue.
+
 ---
 
 ## Arquitectura
@@ -51,7 +66,9 @@ flowchart LR
         S["Silver<br/>Parquet anio/mes<br/>MERGE insert-only<br/>+ auditoría de revisiones"]
         G["Gold<br/>modelo estrella<br/>+ frescura + rezago"]
         J["JSON del dashboard<br/>web/public/data"]
+        X["Series largas<br/>scripts/preparar_*.py<br/>+ controles"]
         B --> S --> G --> J
+        X --> J
     end
 
     DS[("rama data-store<br/>Bronze + Silver")]
@@ -66,6 +83,7 @@ flowchart LR
     PBI["Informe Power BI<br/>5 páginas · 55 medidas"]
 
     EIA --> B
+    EIA --> X
     S <-.persistencia.-> DS
     J -->|push a main| V
     EIA --> CP
@@ -163,7 +181,9 @@ npm run build    # export estático en web/out/
    - `VERCEL_DEPLOY_HOOK_URL`: opcional, solo si no usás la integración Git de Vercel.
 3. En **Actions**, habilitá los workflows y corré **Actualización diaria** con *Run workflow*.
    - La primera vez crea la rama `data-store` con la historia completa.
-   - Después corre sola todos los días a las 19:30 UTC.
+   - Después corre sola todos los días a las 19:30 UTC (GitHub suele demorarla unas horas).
+   - Si la API de la EIA no responde, reintenta la corrida completa una vez, 10 minutos después.
+   - También corre los scripts de series largas; si alguno falla o no pasa sus controles, quedan sus datos anteriores.
 4. **Vercel:**
    - *Add New → Project*, importá el repo con **Root Directory = `web`**. El resto lo toma de `web/vercel.json`.
    - Cada push de la Action a `main` dispara un deploy.
@@ -188,10 +208,10 @@ src/eia_pulso/              cliente API, bronze/, silver/, gold/, web/ (exportad
 tests/                      pytest (cliente, Bronze/Silver, Gold, Fabric, web, Power BI)
 fabric/                     notebooks (.py fuente → .ipynb generados), config y guía
 powerbi/                    especificación, medidas.dax (generado) y tema
-web/                        dashboard Next.js (src/) y datos publicados (public/data)
-scripts/                    generadores de artefactos de Fabric y Power BI
+web/                        sitio Next.js (src/) y datos publicados (public/data, public/hero, public/historia)
+scripts/                    series largas y capas (preparar_*.py), imágenes y generadores de Fabric y Power BI
 .github/workflows/          actualización diaria y CI
-docs/                       borrador del post de LinkedIn
+docs/                       sitio web página por página, capas geoespaciales, mapas, planta 3D y textos
 ```
 
 Los archivos de `fabric/notebooks/*.ipynb`, `fabric/config/*.json` y `powerbi/medidas.dax` se **generan**. No se editan a mano: hay que cambiar la fuente y volver a correr `scripts/generar_*.py`. Los tests fallan si quedaron desactualizados.
@@ -214,6 +234,11 @@ Los archivos de `fabric/notebooks/*.ipynb`, `fabric/config/*.json` y `powerbi/me
 - **GitHub Actions:**
   - El cron puede demorarse en horas pico.
   - En repos públicos sin actividad durante 60 días, GitHub desactiva los workflows programados. Los commits diarios del bot cuentan como actividad.
+- **Páginas nuevas del sitio:**
+  - `/distribucion` muestra la terminal, el poliducto y la refinería **más cercanos en el mapa**; no es quién abastece de verdad a cada ciudad, que no es un dato público.
+  - `/transporte` cuenta solo lo que se mueve **entre** las 5 regiones; lo que viaja dentro de una misma región no figura. El tren de productos sale del total combinado de la EIA menos ducto y barco.
+  - `/gnl`: entre 2019 y 2022 la EIA publica para algunos países un total mayor que la suma de sus filas por terminal; esa diferencia figura como "terminal no informada".
+  - Las animaciones de pulsos y trazos son ilustrativas, no flujos medidos.
 - **Crecimiento de `data-store`:** Silver suma archivos Parquet pequeños por corrida. Para años de historia convendría compactar las particiones.
 
 ---
@@ -222,8 +247,9 @@ Los archivos de `fabric/notebooks/*.ipynb`, `fabric/config/*.json` y `powerbi/me
 
 - **Datos:** [U.S. Energy Information Administration (EIA), API v2](https://www.eia.gov/opendata/). Datos públicos del Gobierno de EE. UU.
 - **Capas geoespaciales y población:** capas de la EIA (vía HIFLD/DHS; copias públicas en ArcGIS Online) y límites y ACS del U.S. Census Bureau. Detalle en `docs/geoespacial.md`.
-- **Foto de la portada del informe:** "Oil Refinery" (Porvoo, Finlandia), de [Carlos "Grury" Santos en Unsplash](https://unsplash.com/photos/Z8rvuexdWJU), bajo la [Unsplash License](https://unsplash.com/license). Se recortó y se le agregó un velo navy (`scripts/preparar_foto_portada.py`).
+- **Sitio web:** luces nocturnas VIIRS Black Marble 2016 de NASA GIBS (agradecimiento a GIBS/ESDIS en la portada); fotos de la historia de Wikimedia Commons con licencias verificadas (`IMAGE_CREDITS.md`); foto aérea del USGS The National Map (USDA NAIP, dominio público); países de Natural Earth (dominio público); localidades del Gazetteer 2024 del U.S. Census; mapa base de OpenFreeMap (© OpenMapTiles, © colaboradores de OpenStreetMap).
+- **Foto de la portada del informe Power BI:** "Oil Refinery" (Porvoo, Finlandia), de [Carlos "Grury" Santos en Unsplash](https://unsplash.com/photos/Z8rvuexdWJU), bajo la [Unsplash License](https://unsplash.com/license). Se recortó y se le agregó un velo navy (`scripts/preparar_foto_portada.py`).
 - **Inspiración:** el proyecto [02_EIA de Data-Days-Projects](https://github.com/Edgar-sz/Data-Days-Projects/tree/main/02_EIA) de **Edgar Saico Zea** y **Vicente Antonio Juan Magallanes**. Lo usé como referencia de arquitectura y de contenido del dashboard. El código, los notebooks, las medidas DAX, el diseño visual y los textos de este repositorio son propios.
-- **Herramientas:** pandas, DuckDB, PyArrow, pytest, Ruff, Next.js, Tailwind CSS, Recharts, Microsoft Fabric y Power BI.
+- **Herramientas:** pandas, DuckDB, PyArrow, pytest, Ruff, Next.js, Tailwind CSS, Recharts, MapLibre, deck.gl, d3-geo, React Three Fiber, Vitest, Microsoft Fabric y Power BI.
 
 Hecho por **Germán Cárdenas**.

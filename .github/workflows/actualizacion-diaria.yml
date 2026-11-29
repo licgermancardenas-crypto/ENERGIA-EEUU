@@ -25,7 +25,7 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45  # con margen para el reintento de 10 minutos si la EIA no responde
     env:
       DATA_STORE: ${{ github.workspace }}/../data-store
     steps:
@@ -73,7 +73,12 @@ jobs:
           fi
           ARGS=""
           if [ "${{ inputs.completo }}" = "true" ]; then ARGS="--completo"; fi
-          python -m eia_pulso run --stage all $ARGS
+          # si la API de la EIA no responde (pasó el 27/11/2026), un segundo intento 10 minutos después
+          python -m eia_pulso run --stage all $ARGS || {
+            echo "::warning::La corrida falló; se reintenta en 10 minutos (suele ser una caída momentánea de la API de la EIA)."
+            sleep 600
+            python -m eia_pulso run --stage all $ARGS
+          }
 
       - name: Guardar Bronze y Silver en data-store
         run: |
