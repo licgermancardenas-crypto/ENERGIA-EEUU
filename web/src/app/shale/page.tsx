@@ -13,6 +13,11 @@ export const metadata = { title: "La revolución del shale · Pulso Energético 
 const W = 960, H = 560;
 // Golfo de México federal (offshore): punto de referencia en el mar, frente a Luisiana (no es un dato)
 const GOLFO: [number, number] = [-90.3, 27.6];
+// nombres en castellano de los estados productores que en inglés cambian (el resto se escribe igual)
+const ES: Record<string, string> = {
+  NM: "Nuevo México", ND: "Dakota del Norte", SD: "Dakota del Sur", LA: "Luisiana", PA: "Pensilvania",
+  NY: "Nueva York", WV: "Virginia Occidental", MS: "Misisipi", MO: "Misuri", MI: "Míchigan", KS: "Kansas",
+};
 
 interface Shale {
   fuente: string; unidad: string; fecha_descarga: string; nota: string;
@@ -39,7 +44,7 @@ export default function PaginaShale() {
     meses: s.meses, nacional: s.nacional, contorno, ancho: W, alto: H,
     fuente: s.fuente, fechaDescarga: s.fecha_descarga,
     series: [
-      ...Object.entries(s.estados).map(([k, valores]) => ({ k, nombre: porSigla.get(k)?.nombre ?? k, valores, xy: xy(porSigla.get(k)?.centro) })),
+      ...Object.entries(s.estados).map(([k, valores]) => ({ k, nombre: ES[k] ?? porSigla.get(k)?.nombre ?? k, valores, xy: xy(porSigla.get(k)?.centro) })),
       { k: "GOM", nombre: "Golfo (offshore)", valores: s.offshore_golfo, xy: xy(GOLFO) },
     ],
   };

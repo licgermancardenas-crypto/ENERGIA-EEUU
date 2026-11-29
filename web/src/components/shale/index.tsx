@@ -60,7 +60,8 @@ export function ShaleTimelapse({ datos }: { datos: DatosShale }) {
     return new Map(orden.map((x, rank) => [x.s.k, rank]));
   }, [datos.series, i]);
   const nac = datos.nacional[i];
-  const transicion = animar ? "transition-all duration-300 ease-out" : "";
+  // la transición dura menos que un paso (140 ms): las barras no se pisan al reordenarse
+  const transicion = animar ? "transition-all duration-100 ease-out" : "";
 
   return (
     <div className="grid gap-4 text-white lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
