@@ -70,11 +70,12 @@ export default function Portada() {
             <BotonPresentacion />
           </div>
         </div>
-        <p className="text-[11px] text-[#c9d4e5]">
-          <span className="mr-3 inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-0.5 w-4 bg-[#4696eb]" />Red de gasoductos (EIA/HIFLD)</span>
-          <span className="mr-3 inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-0.5 w-4 bg-[#f08a4b]" />Oleoductos de crudo (EIA)</span>
-          <span className="mr-3 inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-[#f08a4b] ring-1 ring-white" />Henry Hub</span>
-          <span className="mr-3">Pulsos: animación ilustrativa, no flujo medido</span>
+        {/* leyenda sobre fondo oscuro semitransparente: legible aunque caiga sobre zonas con mucha luz */}
+        <p className="flex max-w-[780px] flex-wrap items-center gap-x-4 gap-y-1 self-start rounded-lg bg-[#03060d]/85 px-3 py-2 text-[11px] text-[#dbe4f0] ring-1 ring-white/10 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-0.5 w-4 bg-[#4696eb]" />Red de gasoductos (EIA/HIFLD)</span>
+          <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-0.5 w-4 bg-[#f08a4b]" />Oleoductos de crudo (EIA)</span>
+          <span className="inline-flex items-center gap-1.5"><span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-[#f08a4b] ring-1 ring-white" />Henry Hub</span>
+          <span>Pulsos: animación ilustrativa, no flujo medido</span>
           <span>Luces nocturnas: NASA GIBS, VIIRS Black Marble 2016</span>
         </p>
       </div>
