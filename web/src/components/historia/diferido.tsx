@@ -15,6 +15,13 @@ export function LienzoDiferido(props: { etapas: EtapaHistoria[]; creditos: Recor
   const marca = useRef<HTMLSpanElement>(null);
   const [cargar, setCargar] = useState(false);
   const [presentar, setPresentar] = useState(false);
+  // /historia/?presentar (botón del hero): se carga el lienzo y arranca el modo presentación.
+  // La pantalla completa la tiene que pedir un clic: si el navegador la niega, el recorrido sigue igual.
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("presentar")) return;
+    const t = setTimeout(() => { setPresentar(true); setCargar(true); }, 0);
+    return () => clearTimeout(t);
+  }, []);
   useEffect(() => {
     if (cargar) return;
     const seccion = marca.current?.closest("section");

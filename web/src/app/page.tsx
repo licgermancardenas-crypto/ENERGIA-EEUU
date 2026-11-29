@@ -1,10 +1,6 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
-
 import Link from "next/link";
 
 import { HeroMapa } from "@/components/hero-mapa";
-import { type CreditoImagen, Historia, type Placeholder } from "@/components/historia";
 import { BotonPresentacion } from "@/components/historia/boton-presentacion";
 import { TendenciaHudDiferida } from "@/components/portada-diferida";
 import { Icono } from "@/components/marco";
@@ -38,9 +34,7 @@ export default function Portada() {
     { etiqueta: "Crudo comercial · miles bbl", valor: v(i.crudo), nota: `EIA · semana al ${dia(d.ultimo.WCESTUS1_W?.fecha)}` },
     { etiqueta: "Gas almacenado · Bcf", valor: v(i.gas), nota: `EIA · semana al ${dia(d.ultimo.NW2_EPG0_SWO_R48_BCF_W?.fecha)}` },
   ];
-  const pub = (f: string) => JSON.parse(readFileSync(path.join(process.cwd(), "public/historia", f), "utf-8"));
-  const creditos = pub("creditos.json") as Record<string, CreditoImagen>;
-  const placeholders = pub("placeholders.json") as Record<string, Placeholder>;
+  const etapas = etapasHistoria();
   return (
     <>
     <section aria-labelledby="portada-titulo" className="relative min-h-screen overflow-hidden bg-[#05070f] text-white">
@@ -107,7 +101,18 @@ export default function Portada() {
         </div>
       </div>
     </section>
-    <Historia etapas={etapasHistoria()} creditos={creditos} placeholders={placeholders} />
+    <section aria-labelledby="historia-acceso" className="bg-[#05080f] px-6 py-10 text-white lg:px-12">
+      <Link href="/historia/" className="group mx-auto block max-w-[1280px] rounded-xl bg-gradient-to-r from-[#1a120c] to-[#0b1f3a] p-6 ring-1 ring-[#f08a4b]/50 transition hover:ring-[#f08a4b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <p className="text-[11px] font-semibold tracking-wide text-[#f08a4b]">HISTORIA · 5 ETAPAS</p>
+        <h2 id="historia-acceso" className="mt-1 text-3xl font-semibold">Del pozo al surtidor →</h2>
+        <p className="mt-2 max-w-2xl text-sm text-[#e9dccf]">El recorrido del petróleo en EE. UU., etapa por etapa, con fotos, mapa y el último dato de cada una.</p>
+        <ol className="mt-4 flex flex-wrap gap-2 text-xs">
+          {etapas.map((e) => (
+            <li key={e.id} className="rounded-full bg-white/5 px-3 py-1 ring-1 ring-white/15 group-hover:ring-white/30">{e.numero} · {e.titulo}</li>
+          ))}
+        </ol>
+      </Link>
+    </section>
     <footer className="bg-[#05080f] px-6 pb-8 text-[11px] text-[#9db7dd]">
       <div className="mx-auto max-w-[1280px]">
         <p className="font-semibold text-[#c9d4e5]">Portada</p>
@@ -116,16 +121,6 @@ export default function Portada() {
           Luces nocturnas: VIIRS Black Marble 2016. Agradecemos el uso de imágenes de los servicios de la NASA Global Imagery Browse Services
           (GIBS), parte del Earth Science Data and Information System (ESDIS) · Mapa base de la portada armado con scripts/preparar_hero_luces.py.
         </p>
-        <p className="mt-3 font-semibold text-[#c9d4e5]">Imágenes ilustrativas de «Del pozo al surtidor» (Wikimedia Commons)</p>
-        <ul className="mt-1 grid gap-0.5">
-          {Object.entries(creditos).map(([k, c]) => (
-            <li key={k}>
-              <a className="underline underline-offset-2 hover:text-white" href={c.pagina}>{c.titulo}</a> · {c.autor} ·{" "}
-              {c.licencia_url ? <a className="underline underline-offset-2 hover:text-white" href={c.licencia_url}>{c.licencia}</a> : c.licencia}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-1">Detalle completo en IMAGE_CREDITS.md del repositorio. Ninguna imagen fue generada por IA.</p>
       </div>
     </footer>
     </>
