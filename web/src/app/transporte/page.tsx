@@ -29,6 +29,7 @@ const MESES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "
 interface Transporte {
   fuente: string; control: string; fecha_descarga: string; regiones: Record<string, string>; meses: string[];
   rutas: { o: string; d: string; modo: Modo; v: (number | null)[] }[]; dif_max_control: number;
+  productos: { fuente: string; nota: string; rutas: { o: string; d: string; modo: Modo; v: (number | null)[] }[] };
 }
 
 export default function PaginaTransporte() {
@@ -57,19 +58,21 @@ export default function PaginaTransporte() {
   const diasAnio = Object.fromEntries(anios.map((a) => [a, t.meses.filter((m) => m.startsWith(a)).reduce((s, m) => s + dias(m), 0)]));
   const ultimo = t.meses.at(-1)!;
   const parcial = ultimo.slice(5, 7) !== "12" ? ultimo.slice(0, 4) : null;
+  const anualizar = (r: { o: string; d: string; modo: Modo; v: (number | null)[] }) => ({
+    o: r.o, d: r.d, modo: r.modo,
+    anual: Object.fromEntries(anios.map((a) => [a, t.meses.reduce((s, m, j) => s + (m.startsWith(a) ? r.v[j] ?? 0 : 0), 0) / diasAnio[a]])),
+  });
   const datos: DatosTransporte = {
     anios, parcial, mesesParcial: parcial ? `ene. a ${MESES[Number(ultimo.slice(5, 7)) - 1]}` : "",
     regiones, contornos, ancho: W, alto: H,
-    rutas: t.rutas.map((r) => ({
-      o: r.o, d: r.d, modo: r.modo,
-      anual: Object.fromEntries(anios.map((a) => [a, t.meses.reduce((s, m, j) => s + (m.startsWith(a) ? r.v[j] ?? 0 : 0), 0) / diasAnio[a]])),
-    })),
+    rutas: t.rutas.map(anualizar),
+    rutasProd: t.productos.rutas.map(anualizar),
   };
   const [aa, mm, dd] = t.fecha_descarga.split("-");
   return (
     <div className="flex min-h-screen flex-col bg-[#05080f]">
       <Encabezado activa="Transporte" titulo="Cómo viaja el petróleo"
-        bajada="Crudo movido entre las cinco regiones de EE. UU. por ducto, barco y tren, desde 2010" ind={i} />
+        bajada="Crudo y productos refinados movidos entre las cinco regiones de EE. UU. por ducto, barco y tren, desde 2010" ind={i} />
       <main className="mx-auto w-full max-w-[1400px] px-4 py-5">
         <TransporteCrudo datos={datos} />
         <section className="mt-4 grid gap-1 text-xs text-[#b9a999]">
@@ -77,6 +80,7 @@ export default function PaginaTransporte() {
             el crudo que se mueve dentro de una misma región no figura.</p>
           <p>Control: la suma de ducto, barco y tren coincide con el total combinado que publica la EIA ({t.control}); diferencia máxima entre años:
             {" "}{(t.dif_max_control * 100).toLocaleString("es-AR", { maximumFractionDigits: 2 })} %.</p>
+          <p>Productos refinados: {t.productos.fuente}. {t.productos.nota}</p>
           <p>Regiones: Costa Este (PADD 1), Medio Oeste (2), Costa del Golfo (3), Montañas (4) y Costa Oeste (5, incluye Alaska y Hawái).
             El punto de cada región es de referencia.</p>
         </section>

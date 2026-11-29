@@ -30,10 +30,10 @@ MODOS = {"pipe": "ducto", "tb": "barco", "rail": "tren"}
 DESDE = "2010-01"
 
 
-def bajar(ruta: str, k: str) -> list[dict]:
+def bajar(ruta: str, k: str, producto: str = "EPC0") -> list[dict]:
     filas, off = [], 0
     while True:
-        p = [("api_key", k), ("frequency", "monthly"), ("data[0]", "value"), ("facets[product][]", "EPC0"),
+        p = [("api_key", k), ("frequency", "monthly"), ("data[0]", "value"), ("facets[product][]", producto),
              ("start", DESDE), ("offset", str(off)), ("length", "5000")]
         for intento in range(4):
             try:
@@ -95,11 +95,53 @@ def main() -> int:
             dif = suma / comb - 1
             dif_max = max(dif_max, abs(dif))
             print(f"{anio}: tres medios {suma:,.0f} | combinado EIA {comb:,.0f} miles de barriles | dif {dif * 100:+.2f} %")
+    # productos refinados (total EPP0): la EIA los publica por ducto y por barco; por tren solo publica
+    # algunos productos sueltos, así que el tren sale de la resta contra el total combinado (ver abajo)
+    prod_modo: dict[str, dict[tuple[str, str], dict[str, float]]] = {}
+    for ruta, modo in (("pipe", "ducto"), ("tb", "barco")):
+        m2: dict[tuple[str, str], dict[str, float]] = defaultdict(dict)
+        for f in bajar(ruta, k, "EPP0"):
+            od = par(f["duoarea"])
+            if od:
+                m2[od][f["period"]] = float(f["value"])
+        prod_modo[modo] = m2
+    prod_comb: dict[tuple[str, str], dict[str, float]] = defaultdict(dict)
+    for f in bajar("ptb", k, "EPP0"):
+        od = par(f["duoarea"])
+        if od:
+            prod_comb[od][f["period"]] = float(f["value"])
+    # tren de productos = total combinado de la EIA - ducto - barco (identidad de la propia EIA, por ruta y mes)
+    tren_prod: dict[tuple[str, str], dict[str, float]] = defaultdict(dict)
+    negativos = 0
+    for od, v in prod_comb.items():
+        for per, comb in v.items():
+            resto = comb - prod_modo["ducto"].get(od, {}).get(per, 0) - prod_modo["barco"].get(od, {}).get(per, 0)
+            if resto < -0.5:
+                negativos += 1
+            tren_prod[od][per] = max(0.0, resto)
+    print(f"tren de productos por resta: {negativos} casos con resto negativo (se ponen en 0)")
+    prod_modo["tren"] = tren_prod
+    rutas_prod = []
+    for modo, m2 in prod_modo.items():
+        for (o, d), v in sorted(m2.items()):
+            serie = [v.get(p) for p in meses]
+            if any(x for x in serie):
+                rutas_prod.append({"o": o, "d": d, "modo": modo, "v": serie})
+    resto_tren = []
+    for anio in sorted({p[:4] for p in meses}):
+        suma = sum(x or 0 for r in rutas_prod for p, x in zip(meses, r["v"]) if p.startswith(anio))
+        comb = sum(v for od in prod_comb.values() for p, v in od.items() if p.startswith(anio))
+        if comb:
+            resto_tren.append(1 - suma / comb)
+            print(f"productos {anio}: tres medios {suma:,.0f} | combinado EIA {comb:,.0f} miles de barriles")
     salida = {"fuente": "EIA API v2, petroleum/move/pipe, tb y rail (crudo, EPC0), mensual",
               "control": "petroleum/move/ptb (total combinado de los tres medios)",
               "unidad": "miles de barriles en el mes (lo que recibe cada región de otra)",
               "fecha_descarga": date.today().isoformat(), "regiones": PADD, "meses": meses, "rutas": rutas,
-              "dif_max_control": round(dif_max, 4)}
+              "dif_max_control": round(dif_max, 4),
+              "productos": {"fuente": "EIA API v2, petroleum/move/pipe y tb (total de productos refinados, EPP0), mensual",
+                            "nota": "Por tren la EIA no publica un total de productos: se calcula como el total combinado (move/ptb) menos ducto y barco, por ruta y mes.",
+                            "rutas": rutas_prod}}
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(meses)} meses ({meses[0]} a {meses[-1]}), {len(rutas)} rutas; {SALIDA.stat().st_size // 1024} KB")
     return 0

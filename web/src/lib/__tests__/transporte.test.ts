@@ -25,4 +25,15 @@ describe("transporte de crudo entre regiones", () => {
   it("no hay valores negativos", () => {
     for (const r of t.rutas) for (const v of r.v) if (v != null) expect(v).toBeGreaterThanOrEqual(0);
   });
+
+  it("productos refinados: cinco regiones, tres medios y sin negativos", () => {
+    expect(t.productos.rutas.length).toBeGreaterThan(0);
+    for (const r of t.productos.rutas) {
+      expect(R).toContain(r.o);
+      expect(R).toContain(r.d);
+      expect(["ducto", "barco", "tren"]).toContain(r.modo);
+      expect(r.v.length).toBe(t.meses.length);
+      for (const v of r.v) if (v != null) expect(v).toBeGreaterThanOrEqual(0);
+    }
+  });
 });

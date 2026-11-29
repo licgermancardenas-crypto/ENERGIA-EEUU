@@ -14,7 +14,8 @@ export interface DatosTransporte {
   mesesParcial: string;
   regiones: { k: string; nombre: string; xy: [number, number]; color: string }[];
   contornos: { k: string; d: string }[]; // estados agrupados por región
-  rutas: { o: string; d: string; modo: Modo; anual: Record<string, number> }[]; // miles de b/d promedio del año
+  rutas: { o: string; d: string; modo: Modo; anual: Record<string, number> }[]; // crudo, miles de b/d promedio del año
+  rutasProd: { o: string; d: string; modo: Modo; anual: Record<string, number> }[]; // productos refinados (total)
   ancho: number; alto: number;
 }
 
@@ -34,16 +35,19 @@ export function TransporteCrudo({ datos }: { datos: DatosTransporte }) {
   const animar = !!modo && !modo.movimientoReducido;
   const [anio, setAnio] = useState(datos.anios.at(-1)!);
   const [filtro, setFiltro] = useState<Modo | "todos">("todos");
+  const [carga, setCarga] = useState<"crudo" | "productos">("crudo");
+  const rutas = carga === "crudo" ? datos.rutas : datos.rutasProd;
   const reg = useMemo(() => new Map(datos.regiones.map((r) => [r.k, r])), [datos.regiones]);
 
-  const delAnio = useMemo(() => datos.rutas.map((r) => ({ ...r, v: r.anual[anio] ?? 0 }))
-    .filter((r) => r.v > 0.5 && (filtro === "todos" || r.modo === filtro)), [datos.rutas, anio, filtro]);
-  const maxRuta = useMemo(() => Math.max(1, ...datos.rutas.flatMap((r) => Object.values(r.anual))), [datos.rutas]);
+  const delAnio = useMemo(() => rutas.map((r) => ({ ...r, v: r.anual[anio] ?? 0 }))
+    .filter((r) => r.v > 0.5 && (filtro === "todos" || r.modo === filtro)), [rutas, anio, filtro]);
+  // misma escala para crudo y productos: los grosores se pueden comparar al cambiar de carga
+  const maxRuta = useMemo(() => Math.max(1, ...[...datos.rutas, ...datos.rutasProd].flatMap((r) => Object.values(r.anual))), [datos.rutas, datos.rutasProd]);
   const totales = useMemo(() => datos.anios.map((a) => {
     const t: Record<Modo, number> = { ducto: 0, barco: 0, tren: 0 };
-    for (const r of datos.rutas) t[r.modo] += r.anual[a] ?? 0;
+    for (const r of rutas) t[r.modo] += r.anual[a] ?? 0;
     return { a, ...t, total: t.ducto + t.barco + t.tren };
-  }), [datos.rutas, datos.anios]);
+  }), [rutas, datos.anios]);
   const tot = totales.find((t) => t.a === anio)!;
   const picoTren = totales.reduce((p, q) => (q.tren / q.total > p.tren / p.total ? q : p));
   const ultimoCompleto = [...totales].reverse().find((t) => t.a !== datos.parcial)!;
@@ -61,7 +65,7 @@ export function TransporteCrudo({ datos }: { datos: DatosTransporte }) {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <figure className="relative rounded-xl bg-[#070b16] p-3 ring-1 ring-white/10">
           <div aria-live="polite" className="pointer-events-none absolute left-5 top-4">
-            <p className="text-[11px] font-semibold tracking-wide text-[#f08a4b]">CRUDO ENTRE REGIONES DE EE. UU.</p>
+            <p className="text-[11px] font-semibold tracking-wide text-[#f08a4b]">{carga === "crudo" ? "CRUDO" : "PRODUCTOS REFINADOS"} ENTRE REGIONES DE EE. UU.</p>
             <p className="cifra text-4xl font-semibold">{anio}{esParcial && <span className="ml-2 text-sm font-normal text-[#b9a999]">{datos.mesesParcial}</span>}</p>
             <p className="cifra text-sm text-[#e9dccf]"><b className="text-white">{fmt(tot.total)}</b> miles de barriles por día · {fmt(tot.ducto / tot.total * 100)} % por ducto</p>
           </div>
@@ -100,6 +104,7 @@ export function TransporteCrudo({ datos }: { datos: DatosTransporte }) {
             ))}
           </svg>
           <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#b9a999]">
+            {carga === "productos" && <span className="w-full">Productos refinados: nafta, diésel, jet y el resto. Por tren, la EIA no publica un total: se calcula como su total combinado menos ducto y barco.</span>}
             {(Object.keys(COLOR) as Modo[]).map((m) => (
               <span key={m} className="inline-flex items-center gap-1.5"><span className="inline-block h-1 w-5 rounded" style={{ background: COLOR[m] }} />{NOMBRE[m]}</span>
             ))}
@@ -115,6 +120,14 @@ export function TransporteCrudo({ datos }: { datos: DatosTransporte }) {
                 aria-valuetext={anio} onChange={(e) => setAnio(datos.anios[Number(e.target.value)])} />
             </label>
             <div className="flex justify-between text-[11px] text-[#b9a999]"><span>{datos.anios[0]}</span><span>{datos.anios.at(-1)}{datos.parcial ? " (parcial)" : ""}</span></div>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Qué se transporta">
+              {([["crudo", "Crudo"], ["productos", "Productos refinados"]] as const).map(([k, n]) => (
+                <button key={k} type="button" onClick={() => setCarga(k)} aria-pressed={carga === k}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold ring-1 ${carga === k ? "bg-[#c4531a] ring-[#f08a4b]" : "ring-white/20 hover:ring-white/50"}`}>
+                  {n}
+                </button>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Medio de transporte">
               {(["todos", "ducto", "barco", "tren"] as const).map((m) => (
                 <button key={m} type="button" onClick={() => setFiltro(m)} aria-pressed={filtro === m}
