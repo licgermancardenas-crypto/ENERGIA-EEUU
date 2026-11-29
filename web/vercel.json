@@ -3,7 +3,26 @@
   "framework": "nextjs",
   "buildCommand": "npm run build",
   "redirects": [
-    { "source": "/red", "destination": "/mapa/", "permanent": true },
-    { "source": "/red/", "destination": "/mapa/", "permanent": true }
+    {
+      "source": "/red",
+      "destination": "/mapa/",
+      "permanent": true
+    },
+    {
+      "source": "/red/",
+      "destination": "/mapa/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/opengraph-image",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/png"
+        }
+      ]
+    }
   ]
 }

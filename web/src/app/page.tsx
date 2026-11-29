@@ -7,7 +7,9 @@ import { HeroMapa } from "@/components/hero-mapa";
 import { type CreditoImagen, Historia, type Placeholder } from "@/components/historia";
 import { BotonPresentacion } from "@/components/historia/boton-presentacion";
 import { TendenciaHudDiferida } from "@/components/portada-diferida";
+import { Icono } from "@/components/marco";
 import { etapasHistoria } from "@/lib/historia";
+import { pctTexto, semana } from "@/lib/semana";
 import { cargarDatos } from "@/lib/datos";
 import { num } from "@/lib/formato";
 import { estadoDatos, indicadores } from "@/lib/indicadores";
@@ -27,6 +29,7 @@ export default function Portada() {
   const d = cargarDatos();
   const i = indicadores(d);
   const estado = estadoDatos(i);
+  const mov = semana(d);
   const v = (x: number | null, dec = 0) => (x == null ? "—" : num(x, dec));
   // los mismos 4 KPIs de siempre, ahora con fecha del dato y fuente
   const kpis = [
@@ -71,6 +74,27 @@ export default function Portada() {
           <span className="mr-3">Pulsos: animación ilustrativa, no flujo medido</span>
           <span>Luces nocturnas: NASA GIBS, VIIRS Black Marble 2016</span>
         </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="semana-titulo" className="bg-[#05080f] px-6 pt-10 text-white lg:px-12">
+      <div className="mx-auto max-w-[1280px]">
+        <h2 id="semana-titulo" className="text-[11px] font-semibold tracking-wide text-cian">LA SEMANA EN 30 SEGUNDOS</h2>
+        <p className="text-xs text-[#9db7dd]">Los tres datos semanales que más cambiaron frente a la semana anterior</p>
+        <ol className="mt-3 grid gap-3 md:grid-cols-3">
+          {mov.map((x) => (
+            <li key={x.clave} className="hud p-4">
+              <p className="flex items-center justify-between text-[11px] font-semibold tracking-wide text-cian">
+                {x.nombre.toUpperCase()}
+                <Icono nombre={x.sube ? "flecha-sube" : "flecha-baja"} color={x.sube ? "#8fd3a8" : "#f0a347"} tam={16} titulo={x.sube ? "subió" : "bajó"} />
+              </p>
+              <p className={`cifra mt-1 text-3xl font-semibold ${x.sube ? "text-[#8fd3a8]" : "text-[#f0a347]"}`}>{pctTexto(x.pct)}</p>
+              <p className="mt-1 text-sm text-white">{x.valor}</p>
+              <p className="text-xs text-[#b8c6dc]">{x.cambio} en la semana al {x.fecha} · EIA</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-2 text-[11px] text-[#9db7dd]">Se ordenan por la variación porcentual semanal. Solo informamos el cambio: no atribuimos causas.</p>
       </div>
     </section>
 
